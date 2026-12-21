@@ -1,0 +1,73 @@
+/* One uninterrupted view. The scenery lives on its own dimmed layer in index.css. */
+.ym-analysis-root {
+  --stage-text:#faf9f1; --stage-muted:#cde2e2; --stage-gold:#ffda92;
+  --stage-jade:#83e6d6; --stage-line:#c2e5e53b;
+  --stage-glass:rgba(9,37,45,.82);
+}
+.ym-analysis-root .folio {
+  --folio-ink:var(--stage-text); --folio-muted:var(--stage-muted);
+  --folio-gold:var(--stage-gold); --folio-teal:var(--stage-jade);
+  --folio-line:var(--stage-line); --folio-red:#ffae96; --folio-soft:#15353e;
+  --yma-jade:var(--stage-jade); --yma-text:var(--stage-text); --yma-muted:var(--stage-muted);
+  --yma-gold:var(--stage-gold); --yma-border:var(--stage-line);
+  color:var(--stage-text);
+}
+.ym-analysis-root .folio-head {
+  position:relative;
+  animation:folio-enter .46s var(--ym-ease-out);
+  text-shadow:0 1px 9px #0418228c;
+}
+.folio-head h1 {font-weight:650;letter-spacing:.08em}
+.folio-tabs button {font-weight:500}
+.folio-tabs button[aria-pressed=true] {color:var(--stage-gold);font-weight:600}
+.folio-tabs button::after {height:2px}
+.folio .folio-acts button:hover {color:var(--stage-gold)}
+.ym-analysis-root .folio-board,.ym-analysis-root .paper-pair {
+  grid-template-columns:minmax(0,1fr); border:0; background:none; border-radius:0;
+  box-shadow:none; position:relative;
+}
+.ym-analysis-root .folio-board { animation:folio-enter .55s var(--ym-ease-out) }
+@keyframes folio-enter {from{opacity:0; transform:translateY(8px)}}
+.folio-canvas {padding:0}
+.folio-rail,.paper-side {
+  display:flex; flex-direction:row; align-items:center; gap:var(--folio-gap);
+  padding:0; border:none; background:none; border-radius:0;
+}
+.ym-analysis-root .folio .yma-map-viewport {background:none; border-radius:0}
+.folio :where(button,select,[tabindex]):focus-visible {outline:2px solid var(--stage-gold);outline-offset:3px}
+.folio-pick {border-radius:11px; background:var(--stage-glass)}
+.folio-pick:hover,.folio-pick:focus-within {border-color:#9bdbd4}
+.folio-pick select {font-weight:550; color:var(--stage-text)}
+.folio-pick option,.folio select option {background:#0b2a32; color:#fffdf5}
+.ym-analysis-root .folio .yma-pill-group,.folio-step {
+  background:#081d26ba; border:1px solid var(--stage-line); padding:2px; border-radius:11px;
+}
+.ym-analysis-root .folio .yma-pill-btn,.folio-step button {color:var(--stage-muted)}
+.ym-analysis-root .folio .yma-pill-btn.is-active,.folio-step button[aria-pressed=true] {
+  color:#092630; background:#f0d7a4; font-weight:650;
+}
+.ym-analysis-root .folio .yma-pill-btn:not(.is-active):hover,
+.folio-step button:not([aria-pressed=true]):hover {
+  background:#ffffff14; color:var(--stage-text)
+}
+.folio-link:hover {color:var(--stage-gold)}
+.folio-reveal {color:#0a252d; background:var(--stage-gold)}
+.folio-reveal:hover:not(:disabled){background:#ffe8b9}
+.folio-reveal:disabled {background:#c4cecf}
+.ym-analysis-root .folio .yma-stage-card {
+  background:none; border:none; box-shadow:none; border-radius:0; padding:0;
+}
+.ym-analysis-root .folio .yma-3d-viewport { background:none;box-shadow:none }
+.ym-analysis-root .folio .yma-colorbar-ticks,.ym-analysis-root .folio .yma-3d-status {
+  color:var(--stage-muted);
+}
+.ym-analysis-root .folio :is(.yma-colorbar-label,.yma-3d-status b,.yma-3d-status strong) {
+  color:var(--stage-text)
+}
+@media(max-width:980px){
+  .folio-rail,.paper-side {flex-wrap:wrap}
+  .folio-head h1 {letter-spacing:.03em}
+}
+@media(max-height:720px) and (min-width:981px){
+  .ym-analysis-root {--folio-edge:9px;--folio-gap:10px;--folio-head-h:46px;--folio-control:38px}
+}

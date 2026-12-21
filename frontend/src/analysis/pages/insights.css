@@ -1,0 +1,347 @@
+/* Let the landscape carry through the controls, main plot and reading line. */
+.insight-stage :is(.insight-map,.insight-time,.insight-density).folio-board {
+  grid-template-rows:auto minmax(0,1fr) auto;
+  height:var(--board-h); gap:clamp(7px,1.15vh,15px);
+}
+.insight-stage .folio-canvas.insight-art { position:relative; padding:0; min-height:0; gap:0 }
+.insight-stage .insight-options {
+  justify-content:space-between; flex-wrap:nowrap; align-items:center;
+  color:var(--stage-muted); font-size:var(--folio-body);
+}
+.insight-options :is(.folio-step,.folio-pick) { flex-shrink:0 }
+.insight-options .folio-pick:has([aria-label="辖区"]) select { width:7.2em }
+.insight-options .folio-pick:has([aria-label="级别"]) select { width:5.3em }
+.insight-options .folio-pick:has([aria-label="截面"]) select { width:7.6em }
+.insight-stage .insight-setting,.insight-calendar,.insight-stage .day-track,.insight-stage .day-choices {
+  display:flex; align-items:center; min-width:0; gap:.55em; white-space:nowrap;
+}
+.insight-calendar,.insight-stage .day-track,.insight-stage .day-choices { flex:1 }
+.insight-stage .day-track {gap:0; color:var(--stage-muted)}
+.insight-stage .day-choices { gap:0; touch-action:none; user-select:none }
+.insight-stage .day-track button {
+  padding:.2em .23em; min-height:calc(var(--folio-control) - 2px);
+  flex:1; min-width:0; border-radius:7px; font-weight:540; letter-spacing:-.035em;
+}
+.insight-stage .day-track button:hover { color:var(--stage-text); background:#dde6e815 }
+.insight-stage .day-track button[aria-pressed=true] { background:#f0d7a4; color:#092630; font-weight:650 }
+.insight-stage .day-track .day-play {
+  display:flex; align-items:center; justify-content:center; flex:none; width:1.9em;
+}
+.insight-stage .day-track .day-play span { display:none }
+.insight-stage .day-play svg,.insight-reset svg { width:1.1em; height:1.1em; stroke-width:1.9 }
+.insight-stage .day-track>button:not(.day-play) { flex:none; margin-right:.25em; padding-inline:.42em }
+.insight-stage .day-choices [aria-pressed=true]:has(+[aria-pressed=true]) { border-radius:8px 0 0 8px }
+.insight-stage .day-choices [aria-pressed=true]+[aria-pressed=true] { border-radius:0 8px 8px 0 }
+.insight-stage .day-choices [aria-pressed=true]+[aria-pressed=true]:has(+[aria-pressed=true]) { border-radius:0 }
+.insight-stage .folio-link {display:inline-flex; align-items:center; gap:.26em; text-align:left}
+.insight-stage .insight-reset {justify-content:center; color:var(--stage-muted)}
+.insight-stage .insight-reset:hover {color:var(--stage-gold)}
+.insight-stage .insight-rail {
+  display:flex; flex-direction:row; align-items:center; justify-content:space-between;
+  gap:clamp(14px,2vw,45px); padding:clamp(10px,1.6vh,23px) 0 0;
+  border-top:1px solid var(--stage-line); border-radius:0;
+  font-size:var(--folio-body); color:var(--stage-muted); line-height:1.35;
+}
+.insight-reading,.insight-focus,.insight-threshold {display:flex;flex-direction:column;gap:.37em;white-space:nowrap}
+.insight-reading strong {
+  font:600 clamp(27px,2.04vw,46px)/1.16 var(--yma-font);
+  color:var(--stage-text); letter-spacing:-.025em;
+}
+.insight-reading.insight-total strong { font-size:clamp(34px,2.65vw,58px); color:var(--stage-gold) }
+.insight-reading small { font-size:var(--folio-body); letter-spacing:0; margin-left:.5em; font-weight:500 }
+.insight-focus { flex:0 1 21em; min-width:0; gap:.14em }
+.insight-focus > div { display:flex; gap:1em; padding-left:.78em; align-items:baseline }
+.insight-focus b { color:var(--stage-text); font-weight:600 }
+.insight-focus .folio-pick { width:100% }
+.insight-focus .folio-pick select { width:4em }
+.insight-actions { display:flex; align-items:center; gap:clamp(10px,1.2vw,30px); white-space:nowrap }
+.insight-actions .folio-link {padding-inline:0}
+.insight-rail .insight-threshold {gap:.17em}
+.insight-rail .insight-threshold>span {text-align:center}
+.insight-art .paper-figure {
+  flex:1; min-height:0; display:flex; flex-direction:column; align-items:stretch;
+}
+.ym-analysis-root .insight-stage .insight-art > .paper-figure > .yma-3d-viewport { height:auto; flex:1; min-height:0 }
+.ym-analysis-root .insight-stage .insight-art .yma-3d-status {border:none;justify-content:center;margin-top:0;padding-top:0}
+.insight-scale {
+  position:absolute; z-index:1; top:48%; right:1%; transform:translateY(-50%);
+  display:flex; flex-direction:column; gap:.75em; align-items:center;
+  line-height:1.15; color:var(--stage-muted); font-size:var(--folio-body);
+  pointer-events:none; text-shadow:0 1px 5px #031722;
+}
+.insight-scale > div {
+  position:relative; display:flex; flex-direction:column; justify-content:space-between;
+  height:clamp(160px,26vh,360px); min-width:3em; padding-left:1.2em; align-items:flex-start;
+}
+.insight-scale i {
+  position:absolute; top:.46em; bottom:.46em; left:0; width:.7em; border-radius:3px;
+  background:linear-gradient(to top,#387099,#7378b7 22%,#b972b5 45%,#e57e91 66%,#ffa068 84%,#ffdd77);
+  box-shadow:inset 0 0 0 1px #fff3;
+}
+.insight-stage .insight-probe-lock {
+  position:absolute; top:6px; left:50%; transform:translateX(-50%);
+  color:var(--stage-gold); background:var(--stage-glass); padding:.3em .6em;
+  font-size:var(--folio-body); border:1px solid var(--stage-line); border-radius:7px;
+}
+.insight-blank { margin:auto; text-align:center }
+.insight-blank h2 { font-size:1.45em; margin:0 }
+.insight-blank p { color:var(--stage-muted);margin:.6em 0 }
+.insight-stage .insight-detail,.ym-analysis-root .insight-stage .insight-file {
+  background:#0b2932; color:var(--stage-text); border:1px solid var(--stage-line);
+  font-size:var(--folio-body); margin:0 0 0 auto;
+  max-height:100dvh; height:100dvh; max-width:100vw; width:min(1050px,90vw);
+  padding:0; box-shadow:-24px 0 55px #00101645;
+}
+.insight-stage :is(.insight-detail,.insight-file)::backdrop {background:#00151d9e;backdrop-filter:blur(6px)}
+.insight-sheet {
+  height:100%; display:flex; flex-direction:column; gap:1em;
+  padding:clamp(22px,2.5vw,55px); overflow-y:auto;
+}
+.insight-sheet h2 { margin:0; font:650 clamp(27px,2.2vw,47px)/1.3 var(--poem,var(--yma-serif));padding-right:48px }
+.insight-sheet p {margin:0;line-height:1.65;color:var(--stage-muted)}
+.insight-close {
+  display:grid; place-items:center; position:absolute; top:1.3em; right:1.3em;
+  border:1px solid var(--stage-line); border-radius:50%; width:42px; height:42px;
+}
+.insight-stage :is(.insight-close,.file-title button):hover {background:#1c4851}
+.insight-detail-filters {display:flex;align-items:center; flex-wrap:wrap; gap:.72em}
+.insight-detail-filters .folio-pick {max-width:100%}
+.insight-ledger { flex:1; min-height:215px; max-width:100%; overflow:auto; overscroll-behavior:contain }
+.insight-ledger table { width:100%; border-spacing:0; font-variant-numeric:tabular-nums; white-space:nowrap }
+.insight-ledger :is(td,th) {text-align:right; padding:.72em .62em; border-bottom:1px solid var(--stage-line)}
+.insight-ledger :is(td,th):first-child {text-align:left}
+.insight-ledger thead th {position:sticky; top:0; background:#123842; color:var(--stage-muted); font-weight:600}
+.insight-ledger tr[data-focus],.insight-ledger tbody tr:hover {background:#bbdfdf10}
+.insight-ledger tr[data-focus] td {color:var(--stage-gold)}
+.insight-ledger .folio-link {padding:0}
+.insight-ledger .rain-heading th {color:var(--stage-gold)}
+.insight-trajectory {flex:1; min-height:275px; max-height:60dvh}
+@media(max-width:1400px) {
+  .insight-stage .insight-options {gap:9px}
+  .insight-options .folio-step button {padding-inline:.56em}
+  .insight-stage .insight-rail {gap:1.02em}
+  .insight-stage .insight-reset span {display:none}
+}
+@media(max-width:1220px) {
+  .insight-stage .insight-options {gap:7px}
+  .insight-calendar>span {font-size:0}
+  .insight-calendar>span::after {content:'12 月';font-size:var(--folio-body)}
+  .insight-stage .insight-rail .insight-actions {display:grid;gap:0;grid-template-columns:auto auto;column-gap:.85em}
+  .insight-stage .insight-rail .insight-actions .folio-link {padding-block:.26em}
+  .insight-options .folio-pick {gap:.4em}
+  .insight-options .folio-pick > span {margin-left:.5em}
+  .insight-options .folio-pick:has([aria-label="级别"]) select {width:4.85em}
+  .insight-options .folio-pick:has([aria-label="辖区"]) select {width:6.7em}
+  .insight-options .folio-step button {padding-inline:.49em}
+  .insight-scale {right:0}
+}
+@media(max-width:1110px) {
+  .insight-stage .insight-options { flex-wrap:wrap; justify-content:flex-start; gap:9px }
+  .insight-stage .insight-calendar { order:4; flex:1 1 100% }
+  .insight-stage .insight-reset { margin-left:auto }
+  .insight-stage .insight-options .insight-reset span {display:inline}
+  .insight-stage .insight-rail {gap:.86em}
+  .insight-stage .insight-focus>div {font-size:16px;gap:.5em}
+  .insight-stage .insight-reading strong {font-size:25px}
+  .insight-stage .insight-total strong {font-size:31px}
+}
+@media(max-width:980px) {
+  .insight-stage :is(.insight-map,.insight-time,.insight-density).folio-board {height:auto; min-height:0; grid-template-rows:auto auto auto}
+  .insight-stage .folio-canvas.insight-art {height:clamp(385px,calc(100dvh - 445px),680px)}
+  .insight-stage .insight-rail {gap:14px;flex-wrap:wrap}
+  .insight-stage .insight-focus {flex:1 1 15em}
+  .insight-stage .insight-actions {flex:1 1 auto}
+  .insight-stage .insight-rail .insight-actions {display:flex;justify-content:space-evenly}
+  .insight-stage .insight-detail,.ym-analysis-root .insight-stage .insight-file {width:100vw}
+  .insight-rail .insight-reading strong {font-size:24px}
+  .insight-rail .insight-total strong {font-size:31px}
+  .insight-scale {top:auto;bottom:2.1em;left:.1em;right:auto;transform:none;flex-direction:row;font-size:15px}
+  .insight-scale>div {height:auto;flex-direction:row-reverse;gap:.6em;min-width:150px;padding:.78em 0 0}
+  .insight-scale i {inset:0 0 auto;width:100%;height:.5em;background:linear-gradient(to right,#387099,#7378b7 22%,#b972b5 45%,#e57e91 66%,#ffa068 84%,#ffdd77)}
+  .insight-stage .insight-probe-lock {top:3em;font-size:15px;white-space:nowrap}
+}
+@media(max-width:660px) {
+  .insight-stage .insight-options {gap:7px;--folio-body:16px;--folio-control:36px}
+  .insight-stage .insight-options .insight-reset span,.insight-stage .insight-calendar>span {display:none}
+  .insight-options .folio-pick:has([aria-label="辖区"]) {flex:1 1 auto}
+  .insight-options .folio-pick:has([aria-label="级别"]) {flex:1 1 auto}
+  .insight-options .folio-pick:has([aria-label="级别"]) select {width:4.75em}
+  .insight-stage .insight-map .insight-options .folio-step {order:2}
+  .insight-stage .insight-calendar {order:3}
+  .insight-stage .insight-calendar .day-track {font-size:15px}
+  .insight-stage .day-choices button {font-size:0;padding:0;min-height:32px}
+  .insight-stage .day-choices button::after {content:attr(data-short);font-size:14px}
+  .insight-stage .insight-rail {font-size:15px;gap:10px}
+  .insight-stage .insight-reading {gap:.1em}
+  .insight-stage .insight-reading strong {font-size:21px}
+  .insight-stage .insight-reading small {font-size:14px;margin-left:.22em}
+  .insight-stage .insight-total strong {font-size:26px}
+  .insight-stage .insight-focus {flex-basis:100%}
+  .insight-stage .insight-focus>div {justify-content:space-between;padding:0;font-size:16px}
+  .insight-stage .insight-actions {flex-basis:100%}
+  .insight-stage .insight-art.folio-canvas {height:clamp(349px,calc(100dvh - 512px),480px)}
+  .insight-stage .insight-density .insight-art {height:clamp(395px,calc(100dvh - 455px),540px)}
+  .insight-stage .insight-detail-filters {gap:8px}
+  .insight-sheet {padding:16px}
+  .insight-close {top:12px;right:12px;width:38px;height:38px}
+  .insight-stage .insight-detail-filters .folio-step button {padding-inline:.42em}
+}
+@media(max-width:430px) {
+  .insight-stage .insight-options {--folio-body:15px}
+  .insight-options .folio-pick {gap:.28em}
+  .insight-options .folio-pick > span {margin-left:.4em}
+  .insight-stage .insight-calendar .day-track {font-size:14px}
+  .insight-stage .day-choices button::after {font-size:13px}
+  .insight-stage .insight-reading {font-size:14px}
+  .insight-stage .insight-reading strong {font-size:19px}
+  .insight-stage .insight-total strong {font-size:23px}
+}
+@media(max-height:720px) and (min-width:981px){
+  .ym-analysis-root .insight-stage {--board-h:calc(100dvh - var(--ym-nav-height) - 2 * var(--folio-edge) - 50px - var(--folio-gap))}
+  .insight-stage .insight-rail {padding-top:7px}
+  .insight-stage .insight-total strong {font-size:30px}
+  .insight-stage .insight-rail .insight-focus {gap:0}
+  .insight-stage :is(.insight-map,.insight-time,.insight-density).folio-board {gap:5px}
+}
+
+.ym-analysis-root .insight-file {
+  color:var(--folio-ink); background:var(--paper,#f7f6f1); margin:0 0 0 auto;
+  width:min(950px,96vw); max-width:100vw; height:100dvh; max-height:100dvh;
+  padding:0; border:0; font-size:var(--folio-body);
+}
+.insight-file::backdrop { background:#0c202858; backdrop-filter:blur(5px) }
+.file-sheet {
+  --file-pad:clamp(20px,2.3vw,48px);
+  display:flex; flex-direction:column; height:100%;
+}
+.file-title { display:flex; align-items:center; justify-content:space-between; padding:var(--file-pad) var(--file-pad) .5em }
+.file-title h2 { font:800 clamp(28px,2.4vw,46px)/1.25 var(--poem,var(--yma-serif)); margin:0 }
+.file-title h2 span { color:var(--folio-gold); font:600 var(--folio-text) var(--yma-font); margin-left:.55em }
+.file-title button { width:44px; height:44px; display:grid; place-content:center; color:var(--folio-ink); border:1px solid var(--folio-line); border-radius:50% }
+.file-title button:hover { background:#fff }
+.insight-file .folio-tabs { flex-wrap:wrap; order:0; padding:0 var(--file-pad); gap:clamp(12px,2.2vw,48px); border-bottom:1px solid var(--folio-line) }
+.file-filter { display:flex; align-items:center; gap:.72em; flex-wrap:wrap; padding:.9em var(--file-pad); color:var(--folio-muted) }
+.file-filter > label:first-child { display:flex; align-items:center; gap:.62em; flex:auto; min-width:0; border-radius:10px; background:#fff; border:1px solid var(--folio-line); padding-inline:.8em }
+.file-filter input { outline:none; min-width:0; width:100%; height:var(--folio-control); font-size:var(--folio-body); color:var(--folio-ink) }
+.file-filter > label:first-child:focus-within { border-color:var(--folio-teal) }
+.file-filter .folio-pick { max-width:100% }
+.file-body { overflow-y:auto; flex:1; overscroll-behavior:contain; padding:1.05em var(--file-pad) 3em; background:#fff; line-height:1.55 }
+.file-body h3 { margin:0; font-weight:730; font-size:clamp(22px,1.48vw,30px) }
+.file-body p { margin:.66em 0 .88em; color:var(--folio-muted) }
+.file-body .folio-link { display:inline-flex; align-items:center; gap:.2em; padding:0; text-align:left; word-break:break-word }
+.file-body details { border-bottom:1px solid var(--folio-line) }
+.file-body details[open] { padding-bottom:.8em }
+.file-body details summary {
+  display:flex; align-items:center; gap:.76em; padding:.85em 0;
+  list-style:none; font-weight:630; cursor:pointer; font-size:var(--folio-text);
+}
+.file-body summary:hover { color:var(--folio-teal) }
+.file-body summary span { margin-left:auto; color:var(--folio-muted); font-size:var(--folio-body); font-weight:500 }
+.file-body summary::before { content:''; width:9px; height:9px; border:solid var(--folio-gold); border-width:2px 2px 0 0; transform:rotate(45deg); transition:transform .18s; flex:none }
+.file-body summary::-webkit-details-marker { display:none }
+.file-body details[open] summary::before { transform:rotate(135deg) }
+.file-body details[open] summary { padding-bottom:.32em }
+.file-body pre,.file-body code { display:block; margin:.7em 0; font-size:var(--folio-body); line-height:1.7; white-space:pre-wrap; word-break:break-word; overflow-wrap:anywhere }
+.file-body pre { font-family:var(--yma-font) }
+.file-body code { color:var(--folio-muted); font-family:var(--yma-mono) }
+.file-body dl { display:grid; gap:6px; margin:0; background:var(--folio-soft); padding:.7em 1em; border-radius:10px }
+.file-body dl div { display:flex; justify-content:space-between; gap:.7em }
+.file-body dd { white-space:nowrap; color:var(--folio-teal); font-weight:640 }
+.file-table { overflow:auto; min-width:0 }
+.file-table table { width:100%; border-spacing:0; white-space:nowrap }
+.file-table td,.file-table th { text-align:left; padding:.52em .5em; border-bottom:1px solid var(--folio-line) }
+.file-table th { background:#f5f5f1; color:var(--folio-muted) }
+.file-table tbody tr:hover { background:var(--folio-soft) }
+.file-table b { color:var(--folio-teal) }
+.file-dict { max-height:calc(100dvh - 300px); scrollbar-width:thin }
+.file-dict th { position:sticky; top:0 }
+.file-dict td:last-child { white-space:normal; min-width:12em }
+@media(max-width:620px){
+  .ym-analysis-root .insight-file { width:100vw }
+  .file-sheet { --file-pad:16px }
+  .file-title h2 { font-size:25px }
+  .file-title h2 span { font-size:17px }
+  .file-filter { flex-wrap:wrap }
+  .file-filter label:first-child { width:100% }
+  .file-body summary span { flex-shrink:0; font-size:15px }
+  .file-dict { max-height:none }
+  .file-body details summary { align-items:baseline; gap:.55em }
+}
+
+
+.insight-stage .insight-file :is(.file-body,.file-filter>label:first-child) {background:transparent}
+.insight-stage .insight-file .file-table th { background:#133943 }
+.insight-stage .insight-file .file-filter input {background:transparent;color:var(--stage-text)}
+.insight-stage .insight-file .file-filter input::placeholder {color:#92b6b7}
+
+.insight-stage .insight-comparison {
+  flex:1; display:flex; flex-direction:column; position:relative; min-height:0; gap:.45em;
+}
+.insight-stage .insight-comparison .folio-plot {min-height:0}
+.insight-plot-title,.insight-series,.insight-series button {display:flex;align-items:center;gap:.8em}
+.insight-plot-title {justify-content:space-between; font-size:var(--folio-body); color:var(--stage-muted)}
+.insight-plot-title b {font-weight:590; color:var(--stage-text); font-size:var(--folio-text)}
+.insight-plot-caption {text-align:center; font-size:var(--folio-body);color:var(--stage-muted);min-height:1.6em}
+.insight-series button {gap:.45em}
+.insight-series button[aria-pressed=false] {opacity:.52;text-decoration:line-through}
+.insight-series i {width:.72em; height:.72em; border-radius:50%}
+.insight-dotplane {flex:1;position:relative; min-height:0}
+.insight-dotplane svg {position:absolute; inset:0; width:100%; height:100%; font-family:var(--yma-font)}
+.insight-dotplane g[role=button] {cursor:pointer}
+.insight-dotplane text {paint-order:stroke;stroke:#0a2934;stroke-width:3px;stroke-linejoin:round}
+.insight-dotplane .insight-dot {transition:transform .4s cubic-bezier(.2,.68,.24,1)}
+.insight-dotplane .insight-dot circle {transition:r .25s,fill .25s}
+.insight-time .insight-rail>span {font-size:var(--folio-body);line-height:1.55}
+@media(max-width:980px) {
+  .insight-scale {
+    order:2; position:static;align-self:center;flex-direction:row; align-items:center; gap:.7em;
+    margin:.12em auto 0; height:2.05em;
+  }
+  .insight-stage .insight-art > .paper-figure .yma-3d-status {font-size:15px}
+  .insight-stage .insight-probe-lock {top:2.9em;font-size:14px}
+  .insight-time .insight-options {justify-content:space-between}
+  .insight-time .insight-setting {flex-wrap:wrap}
+}
+@media(max-width:660px) {
+  .insight-stage .insight-time .insight-setting {width:100%}
+  .insight-stage .insight-map .insight-options .folio-step {order:0}
+  .insight-map .insight-options .folio-pick span,.insight-density .insight-options .folio-pick span {display:none}
+  .insight-map .insight-options .folio-pick select,.insight-density .insight-options .folio-pick select {padding-left:.55em}
+  .insight-map .insight-options .folio-pick:has([aria-label="辖区"]) select,
+  .insight-density .insight-options .folio-pick:has([aria-label="辖区"]) select {width:6.7em}
+  .insight-stage .insight-map .insight-calendar>span {display:inline}
+  .insight-stage .insight-calendar>span::after {font-size:14px;white-space:nowrap;content:'12月'}
+  .insight-stage .insight-calendar {gap:1px}
+  .insight-stage .insight-map .insight-art.folio-canvas {height:clamp(278px,calc(100dvh - 506px),472px)}
+  .insight-stage .insight-density .insight-art {height:clamp(325px,calc(100dvh - 486px),525px)}
+  .insight-density .insight-options .folio-step,.insight-density .insight-options .insight-setting {order:3}
+  .insight-density .insight-options .folio-pick:has([aria-label="截面"]) select {width:8.1em}
+  .insight-density .insight-rail .insight-threshold {flex:1 1 9.3em;--folio-body:15px;--folio-control:35px}
+  .insight-stage .insight-density .insight-rail .insight-actions {flex:1 1 auto;gap:8px}
+  .insight-density .insight-rail .insight-actions button {font-size:15px}
+  .insight-stage .insight-time .insight-art {height:clamp(326px,calc(100dvh - 456px),530px)}
+  .insight-time .insight-options .folio-step {gap:0}
+  .insight-time .insight-options>.folio-step {width:100%}
+  .insight-time .insight-options .folio-step button {padding-inline:.43em}
+  .insight-time .insight-options .insight-setting .folio-pick {min-width:0; flex:1 1 8em}
+  .insight-time .insight-options .insight-setting .folio-pick select {width:2em}
+  .insight-plot-title {flex-wrap:wrap; font-size:15px; gap:5px}
+  .insight-plot-title b,.insight-plot-caption {font-size:15px}
+  .insight-plot-caption {min-height:2.9em;display:flex;align-items:center;justify-content:center}
+  .insight-time .insight-rail>span {font-size:15px}
+}
+@media(max-width:380px) {
+  .insight-stage .folio-head>.folio-tabs button {font-size:clamp(14px,4.24vw,16px)}
+  .insight-stage .insight-rail {gap:6px 4px}
+  .insight-stage .insight-rail .insight-total strong {font-size:21px}
+  .insight-stage .insight-time .insight-rail>span {font-size:14px}
+  .insight-stage .insight-time .insight-rail .folio-link {font-size:15px}
+  .insight-stage .insight-map .insight-options {gap:4px}
+  .insight-map .insight-options .folio-pick:has([aria-label="级别"]) select {width:4.15em}
+  .insight-map .insight-options .folio-step button {padding-inline:.37em}
+  .insight-stage .insight-density .insight-options {gap:4px}
+  .insight-density .insight-options .folio-step button,.insight-time .insight-options .folio-step button {padding-inline:.31em}
+}
+@media(max-width:540px) {
+  .insight-stage .folio-head>.folio-tabs {gap:0;justify-content:space-between;flex-wrap:nowrap}
+}

@@ -1,0 +1,381 @@
+.ac-view {
+  --ac-text:var(--stage-text,#f7f5ea);
+  --ac-soft:var(--stage-muted,#c0d5d0);
+  --ac-gold:var(--stage-gold,#f2cd89);
+  --ac-aqua:#8ce5d3;
+  --ac-line:#bdede02e;
+  font-variant-numeric:tabular-nums;
+}
+.ac-view .folio-board { grid-template-columns:minmax(0,1fr) }
+.ac-view .folio-canvas { padding:0 }
+.ac-view :is(.ac-top,.ac-controls,.ac-focus,.ac-rail,.ac-reading,.ac-matrix-head,.ac-matrix-legend,.ac-camera,.ac-key,.ac-pager) {
+  display:flex; align-items:center; gap:clamp(10px,.92vw,24px);
+}
+.ac-view .ac-top { flex-wrap:nowrap; min-width:0 }
+.ac-view .ac-top > .folio-step { margin-left:auto }
+.ac-top > .folio-pick { flex-shrink:1; max-width:13em }
+.ac-top > .folio-pick:first-child { flex-shrink:0 }
+.ac-view .ac-controls { margin-inline:auto; white-space:nowrap }
+.ac-view :is(.ac-direction,.ac-restore,.ac-details,.ac-group-number,.ac-key span,.ac-matrix-legend span) {
+  display:inline-flex; gap:.38em; align-items:center; justify-content:center;
+}
+.ac-view :is(.ac-direction,.ac-restore,.ac-focus,.ac-reading,.ac-matrix-head,.ac-pairs) {
+  color:var(--ac-soft); font-size:var(--folio-body);
+}
+.ac-direction svg,.ac-reading svg { color:var(--ac-gold) }
+.ac-view .ac-restore { min-height:var(--folio-control); white-space:nowrap; }
+.ac-view .ac-restore:hover { color:var(--ac-gold) }
+.ac-view .ac-rail {
+  position:static; flex-flow:row nowrap; flex:none;
+  justify-content:space-between; padding:clamp(10px,1.25vh,22px) 0 0;
+  width:100%; border:0; border-top:1px solid var(--ac-line);
+  background:transparent; box-shadow:none; border-radius:0;
+}
+.ac-view .ac-focus { flex:0 1 auto; flex-wrap:nowrap; min-width:0; white-space:nowrap }
+.ac-view .ac-focus .folio-pick { max-width:min(34vw,19em); flex:1 1 auto }
+.ac-view .ac-focus>.folio-link { color:var(--ac-aqua) }
+.ac-focus b { color:var(--ac-text) }
+.ac-view .ac-reading {
+  flex:0 0 auto; justify-content:center; gap:clamp(8px,.8vw,24px);
+  white-space:nowrap; line-height:1.2;
+}
+.ac-reading .ac-base-text { padding-left:.8em; border-left:1px solid var(--ac-line) }
+.ac-reading .ac-base-text b { margin-left:.1em; color:var(--ac-text); font-size:1.12em; font-weight:570 }
+.ac-reading strong {
+  color:var(--ac-text); font-family:'Segoe UI',Arial,var(--yma-font);
+  font-size:clamp(27px,2.25vw,54px); line-height:1.08; letter-spacing:-.024em; font-weight:650;
+}
+.ac-reading .ac-change { color:var(--ac-soft); font-weight:620 }
+.ac-change.is-gain { color:var(--ac-aqua) }
+.ac-change.is-loss { color:#ffba94 }
+.ac-view .ac-details {
+  flex:none; width:auto; min-height:var(--folio-control); padding:0 1em;
+  color:var(--ac-gold); background:#12363585; font-size:var(--folio-body);
+  border:1px solid #f4d19766; white-space:nowrap; border-radius:10px; font-weight:620;
+}
+.ac-view .ac-details:hover:not(:disabled) { background:var(--ac-gold); color:#123635 }
+
+.ac-view :is(.ac-action,.ac-notice,.ac-plan,.ac-verify) {
+  display:flex; align-items:center; gap:.82em; line-height:1.45; font-size:var(--folio-body);
+}
+.ac-view .ac-action { flex:none; width:100%; justify-content:space-between; gap:1.22em; color:var(--ac-text) }
+.ac-view .ac-plan { flex:none }
+.ac-view .ac-plan b { color:var(--ac-aqua); white-space:nowrap; font-weight:650 }
+.ac-view .ac-plan span:last-child:not(:nth-child(2)) { color:var(--ac-gold); font-weight:560 }
+.ac-view .ac-verify { color:var(--ac-soft); gap:.45em; min-width:0; text-align:left }
+.ac-view .ac-verify span:first-child { color:var(--ac-gold); flex:none }
+.ac-view .ac-verify span+span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.ac-view .ac-verify svg { color:var(--ac-gold); flex:none }
+.ac-view .ac-verify:hover { color:var(--ac-aqua) }
+.ac-view .ac-notice { color:#ffe1a7; flex:none; line-height:1.35 }
+.ac-view .ac-notice .folio-link { color:var(--ac-aqua); flex:none }
+.ac-view .ac-close { margin-left:auto; width:1.35em; flex:none; font-size:1.25em; color:inherit }
+.ac-view .ac-map-score { padding-left:.72em; border-left:1px solid var(--ac-line); color:var(--ac-aqua) }
+.ac-view .ac-sheet .ac-advice { padding:.64em 1em; background:#e4f1ec; border-radius:8px; color:#12534e }
+.ac-view .ac-sheet .ac-advice strong { font-weight:620 }
+
+/* The projected chart fills the same stage as the map. The axes and marks use a common scale. */
+.ac-view .ac-matrix {
+  display:flex; flex-direction:column; flex:1 1 0; min-width:0; min-height:0;
+  color:var(--ac-text); isolation:isolate;
+}
+.ac-matrix-head { justify-content:space-between; gap:10px; flex:none }
+.ac-view .ac-matrix-legend { gap:clamp(10px,1.25vw,46px) }
+.ac-matrix-legend span { white-space:nowrap }
+.ac-matrix-legend i { display:inline-block; width:.78em; height:.78em }
+.ac-matrix-legend .ac-gradient {
+  width:clamp(50px,5vw,135px); height:.64em; border-radius:.2em;
+  background:linear-gradient(90deg,#2b57b9,#1d9fdb,#2fdac3,#97e8ae,#ffcc6a);
+}
+.ac-view .ac-factors { display:inline-flex; align-items:center; gap:1em }
+.ac-view .ac-factors button {
+  display:inline-flex; align-items:center; gap:.42em; min-height:1.9em; color:var(--ac-text);
+  font-weight:550; line-height:1.2; border-radius:5px; transition:color .23s; white-space:nowrap;
+}
+.ac-view .ac-factors button i {
+  --tone:var(--ac-aqua); position:relative; display:block; width:1.63em; height:.92em;
+  border:1px solid var(--tone); border-radius:1em; background:color-mix(in srgb,var(--tone) 34%,#092c33);
+  transition:background .22s,border-color .22s,box-shadow .22s;
+}
+.ac-view .ac-factors button :is(.ac-ring,.ac-ideal) { --tone:#abdfff }
+.ac-view .ac-factors button .ac-diamond { --tone:var(--ac-gold) }
+.ac-view .ac-factors button i::before {
+  content:''; position:absolute; top:50%; left:.14em; height:.59em; width:.59em; border-radius:50%;
+  background:var(--tone); box-shadow:0 0 .5em color-mix(in srgb,var(--tone) 60%,transparent);
+  transform:translate(.65em,-50%); transition:transform .22s;
+}
+.ac-view .ac-factors button[aria-pressed=false] { color:var(--ac-soft); font-weight:500 }
+.ac-view .ac-factors button[aria-pressed=false] i { background:#0820298a; border-color:#c4dad99c }
+.ac-view .ac-factors button[aria-pressed=false] i::before { transform:translate(0,-50%); box-shadow:none }
+.ac-view .ac-factors button:disabled { cursor:default; opacity:1 }
+.ac-view .ac-factors button:enabled:hover { color:var(--ac-aqua) }
+.ac-view .ac-factors button:enabled:hover i { box-shadow:0 0 .54em color-mix(in srgb,var(--tone) 42%,transparent) }
+.ac-view .ac-camera { gap:.35em }
+.ac-view .ac-camera span { margin-right:.32em; white-space:nowrap; color:var(--ac-soft) }
+.ac-view :is(.ac-camera,.ac-pager) button {
+  display:grid; place-items:center; width:var(--folio-control); height:var(--folio-control);
+  border:1px solid var(--ac-line); border-radius:50%; color:var(--ac-text); background:#0b2f324a;
+}
+.ac-view :is(.ac-camera,.ac-pager) button:enabled:hover { color:#073d3e; background:#b2e9df }
+.ac-view :is(.ac-camera,.ac-pager) button:disabled { opacity:.42 }
+.ac-camera svg { width:1.15em; height:1.15em }
+.ac-matrix-frame { flex:1 1 0; min-height:0; position:relative; isolation:isolate }
+.ac-matrix-frame > canvas {
+  display:block; position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
+}
+.ac-matrix-frame > svg {
+  display:block; position:absolute; inset:0; width:100%; height:100%; touch-action:none;
+  user-select:none; cursor:grab; overflow:hidden;
+}
+.ac-matrix-frame > svg:active { cursor:grabbing }
+.ac-matrix-frame .ac-column { cursor:pointer }
+.ac-view .ac-matrix-frame .ac-column:focus { outline:none !important }
+.ac-column:focus-visible .ac-cap { stroke:#fff; stroke-width:3 }
+.ac-column-values,.ac-floor-labels {
+  font-weight:650; paint-order:stroke; stroke:#0b2a31; stroke-width:.128em; stroke-linejoin:round;
+}
+.ac-floor-labels { font-weight:540; stroke-width:.06em }
+.ac-column-values { font-family:'Segoe UI',Arial,sans-serif }
+.ac-matrix-peek {
+  position:absolute; transform:translateX(-50%); pointer-events:none;
+  font-size:var(--folio-body); padding:.64em .84em; color:#e5f5ed; background:#06252bf5;
+  border:1px solid #c6eddd67; border-radius:11px; width:max-content; min-width:13em;
+  box-shadow:0 6px 18px #030c1259; line-height:1.53;
+}
+.ac-matrix-peek :is(b,small) { display:block; color:var(--ac-gold) }
+.ac-matrix-peek span { display:flex; align-items:center; justify-content:space-between; gap:.8em }
+.ac-matrix-peek strong { color:white; font-weight:640 }
+.ac-matrix-peek small { margin-top:.3em; font-size:.86em; color:var(--ac-aqua) }
+
+/* A single paged comparison for the 39 districts. */
+.ac-view .ac-pairs {
+  flex:1; min-height:0; display:flex; flex-direction:column;
+  --ac-axis:minmax(7em,14%) 1fr minmax(5em,10%);
+}
+.ac-pairs .ac-key { justify-content:center; gap:1.3em; flex-wrap:wrap }
+.ac-pairs .ac-dot { display:inline-flex; border-radius:50%; height:.8em; width:.8em; z-index:2 }
+.ac-pairs .ac-value { background:var(--ac-aqua); border:2px solid #153c41 }
+.ac-pairs .ac-ref { background:transparent; border:2px solid var(--ac-gold); transform:rotate(45deg); border-radius:2px; height:.99em; width:.99em }
+.ac-view .ac-pager { gap:.55em; margin-left:auto; color:var(--ac-soft) }
+.ac-pair-scroll {
+  position:relative; display:grid; grid-template-rows:repeat(9,minmax(0,1fr)); flex:1; min-height:0;
+}
+.ac-pair-tip {
+  position:absolute; z-index:4; left:50%; transform:translateX(-50%); pointer-events:none;
+  padding:.56em .95em; width:max-content; max-width:99%; line-height:1.45; gap:.23em 1em;
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:center;
+  color:#e5f5ed; background:#06252bf5; border:1px solid #c6eddd67; border-radius:11px; box-shadow:0 6px 18px #030c1259;
+}
+.ac-pair-tip span { white-space:nowrap }
+.ac-pair-tip span:first-child { color:var(--ac-gold); font-weight:650 }
+.ac-pair-tip small { color:var(--ac-aqua); font-size:.86em }
+.ac-view .ac-pairs .ac-pager .ac-count { margin-right:.5em }
+.ac-view .ac-pairs .ac-key .folio-step button:disabled { opacity:.42; cursor:default }
+.ac-pair-scroll button,.ac-pair-axis { display:grid; grid-template-columns:var(--ac-axis); align-items:center; column-gap:10px; padding-inline:.6em }
+.ac-pair-scroll button { min-height:0; text-align:left; border-radius:8px; color:var(--ac-text) }
+.ac-pair-scroll button>strong { text-align:right; font-weight:650; white-space:nowrap }
+.ac-pair-scroll button[aria-pressed=true] { background:#69e8cd22; color:var(--ac-aqua); font-weight:700 }
+.ac-pair-scroll button:hover { background:#e1f6e51a }
+.ac-pair-axis>div:last-child,.ac-run { position:relative }
+.ac-pair-axis>div:last-child { height:2.1em }
+.ac-pair-axis span { position:absolute; transform:translate(-50%,-50%); top:50%; white-space:nowrap }
+.ac-run { height:100%; background:linear-gradient(to bottom,transparent calc(50% - .5px),#d4f3e73b 50%,transparent calc(50% + .5px)) }
+.ac-run>* { position:absolute; top:50%; translate:-50% -50%; transition:left .42s ease,width .42s ease,opacity .36s ease,background .36s ease }
+.ac-run>i:not(.ac-dot) { height:100%; width:1px; background:#d9dfd843 }
+.ac-run>b { background:var(--ac-aqua); height:3px; translate:0 -50% }
+
+/* Keep the large tables and provenance available on demand. */
+.ac-view .ac-sheet {
+  --folio-ink:#173536; --folio-line:#d5e0db; --folio-muted:#42605f; --folio-teal:#12645f;
+  position:fixed; inset:0; margin:auto; padding:0; width:min(1110px,93vw); max-height:min(88dvh,1100px);
+  border:0; border-radius:22px; color:var(--folio-ink); background:#fcfbf6;
+  font-size:var(--folio-text); scrollbar-width:thin; overscroll-behavior:contain;
+}
+.ac-sheet::backdrop { background:rgba(4,23,27,.69); backdrop-filter:blur(8px) }
+.ac-sheet header { display:flex; align-items:center; justify-content:space-between; padding:1em 1.6em; position:sticky; top:0; z-index:3; background:#fcfbf6; border-bottom:1px solid var(--folio-line) }
+.ac-sheet h2 { font-size:1.5em; font-weight:700; letter-spacing:.03em }
+.ac-sheet header button { display:grid; place-items:center; width:44px; height:44px; border-radius:50%; background:#edf1ec }
+.ac-sheet section { padding:1em 1.6em 1.6em }
+.ac-sheet h3 { font-weight:650; font-size:1.12em; margin:1em 0 .3em }
+.ac-sheet p { color:var(--folio-muted); line-height:1.65; margin:.55em 0 }
+.ac-sheet-info { font-weight:650; color:var(--folio-teal) }
+.ac-sheet .ac-scroll { overflow-x:auto; margin-block:1em }
+.ac-sheet table { width:100%; text-align:left; border-collapse:collapse; white-space:nowrap; font-size:var(--folio-body) }
+.ac-sheet table td,.ac-sheet table th { padding:.55em .7em; border-bottom:1px solid var(--folio-line) }
+.ac-sheet table th { color:var(--folio-muted); font-weight:550 }
+.ac-sheet .is-selected,.ac-sheet tbody tr:hover,.ac-sheet thead { background:#edf3ee }
+.ac-sheet .folio-link,.ac-sheet .folio-split b { color:var(--folio-teal) }
+.ac-sheet table .folio-link+.folio-link { margin-left:.5em }
+.ac-view .ac-sheet .folio-step { background:#e5efeb }
+.ac-view .ac-sheet .folio-step button { color:#254749 }
+.ac-view .ac-sheet .folio-step button[aria-pressed=true] { background:#17625b; color:white }
+.ac-sheet .ac-group-number i { display:inline-block; width:.72em; height:.72em; border:1px solid #0b273235; border-radius:50% }
+.ac-sheet .ac-sheet-actions { display:flex; flex-wrap:wrap; gap:.6em 1.2em }
+.ac-sheet .ac-sheet-actions button[aria-pressed=true] { color:#fff; background:#1b6760; padding-inline:.7em }
+
+@media(min-width:981px) and (max-height:755px) {
+  .ac-view .folio-tabs button { padding-block:.42em .48em }
+}
+@media(max-width:1350px) {
+  .ac-view .ac-controls,.ac-view .ac-top { gap:9px }
+  .ac-view .ac-top .folio-step button { padding-inline:.55em }
+  .ac-view .ac-restore span { display:none }
+  .ac-view .ac-direction svg { display:none }
+  .ac-view .ac-focus>.folio-pick { max-width:min(25vw,15em) }
+}
+@media(max-width:1190px) {
+  .ac-view .ac-direction { display:none }
+  .ac-view .ac-top .folio-step button { padding-inline:.45em }
+  .ac-view .ac-top .folio-pick { max-width:11.6em }
+  .ac-view .ac-top .folio-pick:nth-child(2) { flex-basis:10em }
+  .ac-view .ac-focus>.folio-pick { max-width:14em }
+  .ac-view .ac-reading,.ac-view .ac-focus { gap:7px }
+  .ac-view .ac-reading .ac-base-text { padding-left:.45em }
+  .ac-view .ac-details { padding-inline:.62em }
+  .ac-view .ac-rail { gap:8px }
+}
+@media(max-width:1080px) {
+  .ac-view .ac-top .folio-pick span { display:none }
+  .ac-view .ac-top .folio-pick select { padding-left:.68em }
+  .ac-view .ac-top .folio-pick:nth-child(2) { max-width:9em }
+}
+@media(max-width:1130px) {
+  .ac-view .ac-factors { gap:.68em }
+  .ac-view .ac-camera span { display:none }
+  .ac-view .ac-matrix-head { flex-wrap:wrap; gap:6px }
+  .ac-view .ac-matrix-legend { flex-wrap:wrap }
+}
+@media(max-width:980px) {
+  .ac-view .ac-top,.ac-view .ac-rail { flex-wrap:wrap }
+  .ac-view .ac-rail { gap:12px }
+  .ac-view .ac-top .folio-pick span { display:block }
+  .ac-view .ac-top .folio-pick select { padding-left:0 }
+  .ac-view .ac-top .folio-pick:nth-child(2) { flex:1; max-width:13em }
+  .ac-view .ac-controls { order:4; width:100%; justify-content:center; margin:0 }
+  .ac-view .ac-direction { display:inline-flex }
+  .ac-view .ac-focus { flex:1 1 45% }
+  .ac-view .ac-reading { order:-1; width:100%; gap:.6em }
+  .ac-view .ac-matrix { flex:1 0 auto; min-height:clamp(380px,55vw,520px) }
+  .ac-view .ac-matrix-frame { min-height:320px }
+  .ac-view .ac-pairs { min-height:438px }
+}
+@media(max-width:650px) {
+  .ac-view .ac-top { display:grid; grid-template-columns:1fr 1fr auto; gap:8px; align-items:stretch }
+  .ac-view .ac-top>.folio-pick { max-width:none; width:100% }
+  .ac-view .ac-top>.folio-pick:nth-child(2) { max-width:none }
+  .ac-view .ac-top>.folio-pick span { display:none }
+  .ac-view .ac-top>.folio-pick select { padding-left:.64em }
+  .ac-view .ac-restore { grid-column:3; grid-row:1; padding-inline:.4em }
+  .ac-view .ac-controls { grid-column:1 / -1; grid-row:2; gap:7px }
+  .ac-view .ac-controls>.folio-step { flex:1 1 auto }
+  .ac-view .ac-top .folio-step button { padding-inline:.32em }
+  .ac-view .ac-direction { display:none }
+  .ac-view .ac-top>.folio-step { grid-column:1 / -1; grid-row:3; margin:0; justify-self:stretch }
+  .ac-view .ac-rail { gap:9px }
+  .ac-view .ac-focus { flex:1 1 100%; justify-content:center; gap:.6em }
+  .ac-view .ac-reading { white-space:normal; flex-wrap:wrap; gap:.28em .6em }
+  .ac-view .ac-reading>span { white-space:nowrap }
+  .ac-view .ac-details { flex:1 0 auto }
+  .ac-view .ac-matrix { min-height:465px; gap:5px }
+  .ac-view .ac-matrix-legend { display:contents }
+  .ac-view .ac-matrix-legend>span { flex:1 0 100% }
+  .ac-view .ac-matrix-peek { font-size:14px; min-width:15em; line-height:1.34; padding:.52em .8em }
+  .ac-view .ac-matrix-head { flex-wrap:wrap; gap:8px; justify-content:center }
+  .ac-view .ac-matrix-legend { flex-wrap:wrap; gap:7px .9em; justify-content:center }
+  .ac-view .ac-pairs { --ac-axis:5.9em 1fr 3.5em }
+  .ac-view .ac-pairs .ac-key { gap:.65em; row-gap:5px }
+  .ac-view .ac-pager { margin-inline:auto }
+  .ac-view .ac-pair-axis span:nth-child(even){ display:none }
+  .ac-view .ac-pair-axis span { font-size:15px }
+  .ac-view .ac-sheet { font-size:17px }
+  .ac-sheet header,.ac-sheet section { padding:1em }
+  .ac-sheet h2 { font-size:1.3em }
+}
+@media(max-width:420px) {
+  .ac-view .ac-top .folio-step button { padding-inline:.21em }
+  .ac-view .ac-controls { gap:5px; flex-wrap:wrap }
+  .ac-view .ac-controls>[aria-label="地图图层"] { flex-basis:100% }
+  .ac-view .ac-focus { flex-wrap:wrap }
+  .ac-view .ac-focus .folio-pick { flex-basis:100%; max-width:100% }
+  .ac-view .ac-reading .ac-base-text { padding:0; border:none }
+  .ac-view .ac-reading>span:first-child { flex:1 0 100%; text-align:center }
+}
+
+
+@media(max-width:650px) {
+  .ac-view { --folio-control:36px }
+  .ac-view .ac-top { gap:6px }
+  .ac-view .ac-controls .ac-direction { display:none }
+  .ac-view .ac-matrix-head { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px }
+  .ac-view .ac-matrix-legend .ac-factors { display:contents }
+  .ac-view .ac-matrix-legend .ac-factors button { justify-content:center; min-width:0; font-size:15px; padding-inline:.2em }
+  .ac-view .ac-matrix-legend .ac-factors:only-of-type button { grid-column:span 2 }
+  .ac-view .ac-matrix-legend>span { grid-column:1 / 3; grid-row:2; font-size:14px; justify-content:flex-start }
+  .ac-view .ac-matrix-legend .ac-gradient { width:2.8em }
+  .ac-view .ac-camera { grid-column:3 / 5; grid-row:2; justify-content:flex-end }
+  .ac-view .ac-camera button { width:clamp(30px,9vw,36px); height:34px }
+  .ac-view .ac-matrix { min-height:0; flex:1 0 auto; gap:4px }
+  .ac-view .ac-matrix-frame { min-height:clamp(248px,33dvh,350px) }
+  .ac-view .ac-rail { gap:6px; padding-top:8px }
+  .ac-view .ac-matrix+.ac-rail .ac-focus { flex:1 1 46%; justify-content:flex-start }
+  .ac-view .ac-matrix+.ac-rail .ac-focus>span { display:none }
+  .ac-view .ac-matrix+.ac-rail .ac-details { flex:1 0 auto; padding-inline:.3em; font-size:15px }
+  .ac-view .ac-reading>span:first-child { flex:0 1 auto }
+  .ac-view .ac-reading { font-size:15px; gap:.27em .45em }
+}
+
+
+@media(max-width:1190px) {
+  .ac-view .ac-action { gap:.68em }
+  .ac-view .ac-plan { gap:.58em }
+  .ac-view .ac-goal { gap:.36em }
+}
+@media(max-width:980px) {
+  .ac-view .ac-action { flex-wrap:wrap; gap:.3em .8em }
+  .ac-view .ac-plan { flex:1 0 auto; max-width:100%; flex-wrap:wrap; gap:.15em .6em }
+  .ac-view .ac-notice { flex-wrap:wrap; gap:.24em .5em }
+  .ac-view .ac-notice>span { max-width:calc(100% - 2.4em) }
+  .ym-analysis-root .folio.ac-view .cq-atlas { height:clamp(340px,50vw,475px); min-height:0; flex:1 0 auto }
+  .ym-analysis-root .ac-view .folio-board { min-height:0 }
+  .ac-view .ac-pairs .ac-key { gap:.4em .75em }
+  .ac-view .ac-pairs .ac-key .ac-count { display:none }
+}
+@media(max-width:650px) {
+  .ac-view .folio-canvas { gap:9px }
+  .ym-analysis-root .folio.ac-view .cq-atlas { height:clamp(287px,calc(100dvh - 554px),480px) }
+  .ac-view .ac-top .ac-controls>[aria-label="地图图层"] { flex-basis:auto; min-width:0 }
+  .ac-view .ac-top .ac-controls:has([aria-label="地图图层"]) button { font-size:14px; padding-inline:.18em }
+  .ac-view :is(.ac-action,.ac-plan,.ac-verify,.ac-notice) { font-size:14px }
+  .ac-view .ac-verify span+span { max-width:55vw }
+  .ac-view .ac-action { gap:.12em .45em }
+  .ac-view .ac-action .ac-plan:only-child { flex-wrap:nowrap; align-items:flex-start }
+  .ac-view .ac-action .ac-plan:only-child>span { flex:1 }
+  .ac-view .ac-goal .ac-map-score { display:none }
+  .ac-view .ac-pairs { min-height:clamp(318px,39dvh,420px); --ac-axis:5.7em 1fr 4.5em }
+  .ac-view .ac-rail .ac-focus .folio-pick:has([aria-label="辖区"]) { flex:1 0 45%; max-width:47% }
+  .ac-view .ac-rail .ac-focus:has([aria-label="辖区"]) { font-size:14px; gap:.4em; flex-wrap:nowrap }
+  .ac-view .ac-rail:has([aria-label="辖区"]) .ac-reading strong { font-size:23px }
+  .ac-view .ac-rail:has([aria-label="辖区"]) .ac-reading { font-size:14px }
+  .ac-view .ac-pairs .ac-key { display:grid; grid-template-columns:1fr auto; column-gap:.4em; font-size:15px }
+  .ac-view .ac-pairs .ac-key .ac-factors { gap:.7em }
+  .ac-view .ac-pairs .ac-key .folio-step { order:3; grid-column:1 / -1; justify-self:stretch }
+  .ac-view .ac-pairs .ac-pager { margin:0; gap:.35em; justify-content:flex-end }
+  .ac-view .ac-pairs .ac-pager button { width:32px; height:32px }
+  .ac-pair-scroll button,.ac-pair-axis { font-size:15px; column-gap:8px; padding-inline:.25em }
+  .ac-pair-tip { font-size:14px; gap:.16em .72em; padding:.45em .65em }
+}
+@media(max-width:380px) {
+  .ac-view .folio-head h1 { font-size:24px }
+  .ac-view .folio-head .folio-acts { font-size:14px; gap:.5em }
+  .ac-view .folio-head .folio-next svg { display:none }
+  .ym-analysis-root .folio.ac-view .cq-atlas { height:clamp(235px,calc(100dvh - 554px),445px) }
+  .ac-view .ac-pairs { min-height:clamp(294px,37dvh,435px) }
+  .ac-view .ac-pairs .ac-key { font-size:14px }
+  .ac-view .ac-pairs .ac-key .ac-pager { gap:.16em }
+  .ac-view .ac-pairs .ac-key .ac-factors { gap:.45em }
+  .ac-view .ac-matrix-frame { min-height:clamp(230px,31dvh,335px) }
+  .ac-view .ac-matrix-legend .ac-factors button { gap:.22em }
+}
+@media(prefers-reduced-motion:reduce) {
+  .ac-run>*,.ac-view .ac-factors button i,.ac-view .ac-factors button i::before { transition:none }
+}

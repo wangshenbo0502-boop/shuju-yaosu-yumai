@@ -1,0 +1,199 @@
+/* Chapters 02–04 share one chart area and a single, aligned reading column. */
+.ym-analysis-root {
+  --folio-ink: var(--ink, #15292a);
+  --folio-teal: var(--jade, #12645f);
+  --folio-red: var(--seal, #b53c28);
+  --folio-gold: var(--gold, #a07332);
+  --folio-line: #deded6;
+  --folio-muted: #53696b;
+  --folio-soft: #eff4f2;
+  --folio-text: clamp(18px, 1.19vw, 25px);
+  --folio-body: clamp(17px, 1.06vw, 23px);
+  --folio-control: clamp(40px, 4.7vh, 54px);
+  --folio-pad: clamp(18px, 1.65vw, 40px);
+  --folio-gap: clamp(12px, 1.8vh, 26px);
+  --folio-head-h: clamp(50px, 6.3vh, 90px);
+  --folio-edge: clamp(12px, 2.15vh, 34px);
+  --board-h: clamp(530px, calc(100dvh - var(--ym-nav-height) - 2 * var(--folio-edge) - var(--folio-head-h) - var(--folio-gap)), 1220px);
+  --paper-h: clamp(370px, calc(var(--board-h) - 2 * var(--folio-pad) - 145px), 910px);
+  --yma-jade: var(--folio-teal);
+  color: var(--folio-ink);
+  font-variant-numeric: tabular-nums;
+}
+.ym-analysis-root::before { display:none }
+.ym-analysis-root .yma-stage-shell.folio {
+  max-width: 2440px;
+  padding: var(--folio-edge) clamp(24px, 4.5vw, 112px);
+  gap: var(--folio-gap);
+  font-size: var(--folio-text);
+  line-height: 1.45;
+}
+.folio :where(button,select,[tabindex]):focus-visible { outline: 3px solid #b55b20; outline-offset: 3px }
+.folio :where(button,select):not(:disabled) { cursor:pointer }
+.folio :where(button,select):disabled { cursor:not-allowed; opacity:.56 }
+.folio :where(button,select) { transition: background .18s, color .18s, border-color .18s, box-shadow .18s }
+.folio-head, .folio-tabs, .folio-acts, .folio-next, .folio-split, .folio-options, .paper-caption {
+  display: flex; align-items: center; gap: clamp(12px, 1.1vw, 24px); min-width: 0;
+}
+.folio-head { min-height: var(--folio-head-h); gap: clamp(26px, 3.8vw, 92px); flex-wrap:wrap; row-gap:10px }
+.folio-head h1 {
+  font-family: var(--poem, var(--yma-serif)); font-size:clamp(34px,2.5vw,56px); font-weight:800;
+  margin:0; letter-spacing:.015em; line-height:1.22; white-space:nowrap;
+}
+.folio-tabs { gap:clamp(22px,2.25vw,58px); }
+.folio-head button { font-weight:550; color:var(--folio-muted); white-space:nowrap }
+.folio-head button:hover { color:var(--folio-ink) }
+.folio-tabs button { position:relative; padding:.55em 0 .6em; font-size:clamp(19px,1.24vw,27px) }
+.folio-tabs button::after {
+  content:''; height:3px; border-radius:2px; position:absolute; bottom:0; left:0; width:100%;
+  transform-origin:left center; transform:scaleX(0); background: var(--folio-gold);
+  transition: transform 280ms var(--ym-ease-out);
+}
+.folio-tabs button[aria-pressed=true] { color:var(--folio-ink);font-weight:700 }
+.folio-tabs button[aria-pressed=true]::after { transform:scaleX(1) }
+.folio-acts { margin-left:auto; gap:clamp(18px,1.8vw,42px); }
+.folio-acts .folio-next { min-height: var(--folio-control); color:var(--folio-ink); gap:.42em; font-weight:650 }
+.folio-next svg { color:var(--folio-gold); transition: transform .2s ease }
+.folio-next:hover svg { transform:translateX(4px) }
+.ym-analysis-root .folio .yma-stage-card, .ym-analysis-root .folio-board {
+  min-width:0;
+  background:#fff;
+  border:1px solid #18393c1c;
+  box-shadow:0 12px 38px -24px #12373d24;
+  border-radius:clamp(16px,1.4vw,28px);
+}
+.ym-analysis-root .folio .yma-stage-card { padding:var(--folio-pad); animation:none }
+.folio-board {
+  display:grid; grid-template-columns:minmax(0,64fr) minmax(0,36fr);
+  min-height:var(--board-h);
+}
+.folio-canvas,.folio-rail {
+  display:flex; flex-direction:column; gap:var(--folio-gap);
+  min-width:0; min-height:0; padding:var(--folio-pad);
+}
+.folio-rail {
+  border-left:1px solid var(--folio-line);
+  background:linear-gradient(160deg, #fcfbf8, #f8f8f4);
+  border-top-right-radius:inherit; border-bottom-right-radius:inherit;
+  padding-inline:clamp(22px,2.1vw,52px);
+}
+.folio-rail p { color:var(--folio-muted); margin: .48em 0 0; font-size:var(--folio-text) }
+.folio-rail p b { color:var(--folio-teal); font-weight:700 }
+.folio-options { gap:clamp(8px,.85vw,20px); line-height:1.3 }
+.folio-plot,.folio-mini { min-height:0; min-width:0; position:relative; flex:1 1 0 }
+.folio-plot > [role=img], .folio-mini > [role=img] { position:absolute !important; inset:0; }
+.folio-mini { min-height:125px }
+.folio-split { justify-content:space-between; color:var(--folio-muted); font-size:var(--folio-body) }
+.folio-split b { font-size:var(--folio-text); font-weight:650; color:var(--folio-ink) }
+.folio-pick {
+  display:inline-flex; min-width:0; align-items:center; gap:.6em; position:relative;
+  border:1px solid var(--folio-line); border-radius:10px; background:#fff; font-size:var(--folio-body);
+  transition:border-color .18s; cursor:pointer;
+}
+.folio-pick:focus-within, .folio-pick:hover { border-color:var(--folio-teal) }
+.folio-pick span { color:var(--folio-muted); margin-left:.78em; flex-shrink:0; pointer-events:none }
+.folio-pick select {
+  appearance:none; color:var(--folio-ink); font-weight:630; min-width:0; flex:auto;
+  background:transparent; padding:.25em 2.1em .25em 0; display:block;
+  height:calc(var(--folio-control) - 2px); border:0; border-radius:inherit; text-overflow:ellipsis;
+}
+.folio-pick:has(select:focus-visible) { box-shadow:0 0 0 3px #09675f2e }
+.folio-pick select:focus-visible { outline:0 }
+.folio-pick svg { position:absolute; right:.6em; color:var(--folio-muted); pointer-events:none }
+.folio-pick option { color:var(--folio-ink); background:white }
+.folio-rail .folio-options .folio-pick { flex:1 }
+.folio-split > .folio-pick { max-width:48% }
+.folio-link { font-size:var(--folio-body); font-weight:640; flex:none; color:var(--folio-teal); padding:.28em .22em; border-radius:6px }
+.folio-link:hover { color:var(--folio-red); text-decoration:underline; text-underline-offset:5px }
+.folio-metric { display:flex; flex-direction:column; align-items:flex-start; gap:.43em; min-width:0 }
+.folio-metric > span { font-size:var(--folio-text); color:var(--folio-muted); font-weight:570; line-height:1.38 }
+.folio-metric > strong {
+  font-family:'Segoe UI',Arial,var(--yma-font); font-size:clamp(50px,4.13vw,96px);
+  line-height:1.03; letter-spacing:-.045em; font-weight:680; color:var(--folio-ink);
+}
+.folio-metric > strong > small { margin-left:.48em; font:580 var(--folio-text) var(--yma-font); letter-spacing:0; white-space:nowrap }
+.ym-analysis-root .folio .yma-pill-group,.folio-step {
+  display:inline-flex; align-items:center; gap:3px; padding:3px;
+  background:#efefe9; border:0; border-radius:10px;
+}
+.ym-analysis-root .folio .yma-pill-btn,.folio-step button {
+  flex:auto; color:#455e61; font-size:var(--folio-body); font-weight:550;
+  padding:.2em .7em; line-height:1.25; min-height:calc(var(--folio-control) - 6px);
+  border-radius:8px; white-space:nowrap;
+}
+.ym-analysis-root .folio .yma-pill-btn.is-active,.folio-step button[aria-pressed=true] {
+  color:#fff; background:var(--folio-ink); box-shadow:none;
+}
+.ym-analysis-root .folio .yma-pill-btn:not(.is-active):hover,.folio-step button:not([aria-pressed=true]):hover { color:var(--folio-teal); background:#fff }
+.folio-tune { display:grid; grid-template-columns:1fr; gap:var(--folio-gap) }
+.folio-result { display:flex; flex-direction:column; flex:1; gap:clamp(8px,1.25vh,22px); border-top:1px solid var(--folio-line); padding-top:var(--folio-gap) }
+.folio-result p { margin:0; font-size:var(--folio-body) }
+.folio-reveal { width:100%; color:white; border:0; background:var(--folio-ink); min-height:calc(var(--folio-control) + 6px); border-radius:10px; font-size:var(--folio-text); font-weight:650 }
+.folio-reveal:hover:not(:disabled) { background:#054b46 }
+.folio-reveal:disabled { background:#71807c; opacity:.85 }
+.folio-plot,.folio-canvas > div:has(> .yma-map-viewport),.folio-plot > div:has(> .yma-map-viewport) {
+  display:flex; flex:1 1 0; flex-direction:column; min-height:0; min-width:0
+}
+.ym-analysis-root .folio .yma-map-viewport { min-height:0; flex:1; border-radius:12px; border:0; background:radial-gradient(ellipse at 50% 40%, #fff 30%, #f7f8f5) }
+.ym-analysis-root .folio .yma-map-viewport > svg { min-height:0!important }
+.paper-pair { display:grid; grid-template-columns:minmax(0,60fr) minmax(0,40fr); gap:clamp(14px,1.4vw,34px); min-width:0 }
+.paper-pair > * { min-width:0 }
+.paper-side { border-left:1px solid var(--folio-line); padding-left:clamp(14px,1.4vw,34px) }
+.paper-caption { justify-content:space-between; flex-wrap:wrap; font-size:var(--folio-text); margin-bottom:6px }
+.ym-analysis-root .folio .yma-colorbar { min-width:clamp(190px,15vw,350px); gap:3px }
+.ym-analysis-root .folio .yma-colorbar-ramp { height:11px; border-radius:3px; border:0 }
+.ym-analysis-root .folio .yma-colorbar-ticks { font-size:var(--folio-body); font-weight:550; line-height:1.2 }
+.ym-analysis-root .folio .yma-3d-viewport { height:var(--paper-h); border:0; border-radius:10px }
+.ym-analysis-root .folio .yma-3d-toolbar { top:4px; left:4px; right:4px }
+.ym-analysis-root .folio .yma-chip-btn { font-size:var(--folio-body); padding:.24em .64em; border-radius:9px; font-weight:560; min-height:calc(var(--folio-control) - 4px) }
+.ym-analysis-root .folio .yma-3d-status { padding:.38em 0 0; border:0; border-top:1px solid var(--folio-line); border-radius:0; margin-top:7px; gap:.4em; background:transparent; font-size:var(--folio-body); font-weight:540 }
+@media(max-width:1180px){
+  .folio-board { grid-template-columns:minmax(0,60fr) minmax(0,40fr) }
+  .folio-head { gap:18px }
+  .folio-tabs { gap:16px }
+  .folio-options { flex-wrap:wrap }
+  .folio-rail { padding-inline:var(--folio-pad) }
+  .folio .folio-canvas .folio-options .folio-pick { max-width:100% }
+  .folio .folio-canvas .folio-options .folio-pick:has([aria-label='景区']) { flex:1 }
+  .folio-metric > strong { font-size:clamp(42px,4.5vw,56px) }
+}
+@media(max-width:980px){
+  .ym-analysis-root { --folio-edge:16px; --folio-pad:18px; --folio-text:18px; --folio-body:17px; --paper-h:clamp(370px,61vw,540px) }
+  .ym-analysis-root .yma-stage-shell.folio { padding:var(--folio-edge) }
+  .folio-head { flex-wrap:wrap; row-gap:8px }
+  .folio-head h1 { font-size:30px }
+  .folio-acts { margin-left:auto; gap:16px }
+  .folio-tabs { order:3; width:100%; flex-wrap:wrap; row-gap:4px }
+  .folio-tabs button { font-size:18px; padding:.35em 0 .45em }
+  .folio-board, .paper-pair { grid-template-columns:minmax(0,1fr) }
+  .folio-canvas { min-height:clamp(490px,75vw,670px) }
+  .folio-rail,.paper-side { padding:var(--folio-pad); border:0; border-top:1px solid var(--folio-line); border-radius:0 0 16px 16px }
+  .paper-side { padding-inline:0 }
+  .folio-mini { min-height:230px }
+  .folio-plot,.folio-canvas>div:has(>.yma-map-viewport) { min-height:clamp(290px,52vw,490px) }
+  .folio-split { flex-wrap:wrap; row-gap:6px }
+  .folio-split > .folio-pick { max-width:100% }
+  .folio-rail .folio-options { flex-wrap:nowrap }
+}
+@media(max-width:560px){
+  .ym-analysis-root { --folio-body:16px; --folio-pad:13px; --folio-edge:12px; --paper-h:350px }
+  .folio-head { column-gap:10px }
+  .folio-head h1 { font-size:26px }
+  .folio-acts { gap:10px; font-size:16px }
+  .folio-next svg { width:18px }
+  .folio-tabs button { font-size:17px }
+  .folio-tabs { column-gap:16px }
+  .folio-canvas,.folio-rail { min-height:0 }
+  .folio-canvas .folio-options .folio-pick:has([aria-label='景区']) { flex-basis:100% }
+  .folio-options .folio-pick { max-width:100% }
+  .folio-pick span { margin-left:.6em }
+  .folio-pick { gap:.45em }
+  .folio-pick select { padding-right:1.65em }
+  .folio-pick svg { right:.3em }
+  .folio-split > span { min-width:0 }
+  .ym-analysis-root .folio .yma-pill-btn,.folio-step button { padding:.2em .52em }
+  .folio .yma-pill-group { border-radius:8px }
+}
+@media(prefers-reduced-motion:reduce){
+  .ym-analysis-root :where(*, *::before, *::after) { animation-duration:.01ms!important; transition-duration:.01ms!important }
+}

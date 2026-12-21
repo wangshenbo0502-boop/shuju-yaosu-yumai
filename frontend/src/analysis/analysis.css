@@ -1,0 +1,800 @@
+/* ==========================================================================
+   渝脉 · REVISION-2 沉浸式大屏科学可视化局部设计系统
+   遇见重庆 · 读懂重庆 · 预见重庆 · 服务重庆
+   严格作用域限定于 .ym-analysis-root，完全遵循 Neon 全局变量，零全局污染
+   大屏字号铁律：正文发现 24–28px · 坐标图例/控件 20–24px · 核心指标 56–76px · 默认无 <18px 文字
+   ========================================================================== */
+
+.ym-analysis-root {
+  --yma-bg: var(--ym-bg, #f4f1ea);
+  --yma-panel: var(--ym-panel, #fcfbf8);
+  --yma-elevated: var(--ym-bg-elevated, #ffffff);
+  --yma-recess: var(--ym-bg-recess, #ebe6dc);
+  --yma-text: var(--ym-text, #101d22);
+  --yma-muted: var(--ym-muted, #42565e);
+  --yma-border: var(--ym-border, rgba(16, 29, 34, 0.12));
+  --yma-border-strong: var(--ym-border-strong, rgba(16, 29, 34, 0.24));
+  --yma-accent: var(--ym-accent, #c43a28);
+  --yma-jade: var(--ym-series-1, #0e625c);
+  --yma-gold: var(--ym-series-3, #cf8722);
+  --yma-indigo: var(--ym-series-4, #445c7a);
+  --yma-plum: var(--ym-series-5, #7d4c73);
+  --yma-font: var(--ym-font, "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif);
+  --yma-serif: var(--ym-font-display, "Source Han Serif SC", "Noto Serif SC", "Songti SC", "SimSun", serif);
+  --yma-mono: var(--ym-font-mono, "SF Mono", "Cascadia Code", "Consolas", ui-monospace, monospace);
+  --yma-aura-x: 50%;
+  --yma-aura-y: 25%;
+
+  position: relative;
+  width: 100%;
+  color: var(--yma-text);
+  font-family: var(--yma-font);
+  font-size: clamp(18px, 1.12vw, 22px);
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+/* 巴渝山水雾霭与江岸暖灯鼠标阻尼跟随光晕 (GSAP quickTo 物理阻尼驱动) */
+.ym-analysis-root::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(
+      680px circle at var(--yma-aura-x) var(--yma-aura-y),
+      rgba(214, 152, 56, 0.11) 0%,
+      rgba(14, 98, 92, 0.065) 38%,
+      transparent 72%
+    ),
+    radial-gradient(90% 50% at 85% 0%, rgba(14, 98, 92, 0.06) 0%, transparent 65%);
+}
+
+.ym-analysis-root > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 大屏舞台主容器：克制留白，一屏聚焦一个核心科学场景 */
+.ym-analysis-root .yma-stage-shell {
+  width: 100%;
+  max-width: min(1920px, 100%);
+  margin: 0 auto;
+  padding: clamp(22px, 2vw, 38px) clamp(24px, 2.8vw, 56px) clamp(44px, 3.6vw, 72px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 1.9vw, 30px);
+}
+
+@media (min-width: 2200px) {
+  .ym-analysis-root .yma-stage-shell {
+    max-width: 2280px;
+    padding: 44px 76px 84px;
+  }
+}
+
+/* 篇章灵魂头部：一句核心追问 + 一句动态核心发现 (24–28px) */
+.ym-analysis-root .yma-chapter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px 32px;
+}
+
+.ym-analysis-root .yma-chapter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(196, 58, 40, 0.09);
+  border: 1px solid rgba(196, 58, 40, 0.24);
+  color: #9e2919;
+  font-size: clamp(18px, 1.02vw, 20px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.ym-analysis-root .yma-chapter-title {
+  font-family: var(--yma-serif);
+  font-size: clamp(2.35rem, 3vw, 3.85rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--yma-text);
+  margin: 10px 0 0;
+}
+
+.ym-analysis-root .yma-finding-headline {
+  font-size: clamp(1.36rem, 1.48vw, 1.75rem); /* 1080P ~26–28px */
+  line-height: 1.52;
+  color: var(--yma-muted);
+  max-width: 68ch;
+  margin: 10px 0 0;
+  font-weight: 450;
+}
+
+.ym-analysis-root .yma-finding-headline strong {
+  color: var(--yma-text);
+  font-weight: 700;
+}
+
+.ym-analysis-root .yma-finding-headline .accent-num {
+  font-family: var(--yma-mono);
+  color: var(--yma-accent);
+  font-weight: 700;
+}
+
+.ym-analysis-root .yma-finding-headline .jade-num {
+  font-family: var(--yma-mono);
+  color: var(--yma-jade);
+  font-weight: 700;
+}
+
+/* 顶部精炼三指标与场景导航同层排列（拒绝满屏小卡片堆砌） */
+.ym-analysis-root .yma-kpi-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 1.6vw, 26px);
+}
+
+@media (max-width: 1024px) {
+  .ym-analysis-root .yma-kpi-trio {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.ym-analysis-root .yma-kpi-card {
+  position: relative;
+  padding: clamp(18px, 1.6vw, 26px) clamp(20px, 1.8vw, 30px);
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(252, 251, 248, 0.92) 100%);
+  border: 1px solid var(--yma-border);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 16px 38px -26px rgba(16, 29, 34, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, box-shadow 260ms ease;
+}
+
+.ym-analysis-root .yma-kpi-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(14, 98, 92, 0.32);
+  box-shadow: 0 22px 46px -24px rgba(16, 29, 34, 0.22);
+}
+
+.ym-analysis-root .yma-kpi-label {
+  font-size: clamp(19px, 1.1vw, 22px);
+  font-weight: 700;
+  color: var(--yma-muted);
+}
+
+.ym-analysis-root .yma-kpi-num {
+  font-family: var(--yma-mono);
+  font-size: clamp(2.85rem, 3.5vw, 4.45rem); /* 54px–71px */
+  font-weight: 750;
+  line-height: 1.04;
+  letter-spacing: -0.032em;
+  color: var(--yma-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.ym-analysis-root .yma-kpi-unit {
+  font-family: var(--yma-font);
+  font-size: clamp(20px, 1.18vw, 24px);
+  font-weight: 600;
+  color: var(--yma-muted);
+  margin-left: 8px;
+}
+
+.ym-analysis-root .yma-kpi-foot {
+  font-size: clamp(18px, 1.02vw, 20px);
+  color: var(--yma-muted);
+  line-height: 1.45;
+}
+
+/* 舞台主题切换器与大字号交互控件 (≥20px) */
+.ym-analysis-root .yma-scene-nav {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(235, 230, 220, 0.88);
+  border: 1px solid var(--yma-border);
+  backdrop-filter: blur(14px);
+}
+
+.ym-analysis-root .yma-scene-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 10px 24px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--yma-muted);
+  font-family: var(--yma-font);
+  font-size: clamp(19px, 1.1vw, 22px);
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ym-analysis-root .yma-scene-tab:hover {
+  color: var(--yma-text);
+  background: rgba(255, 255, 255, 0.52);
+}
+
+.ym-analysis-root .yma-scene-tab.is-active {
+  background: #101d22;
+  color: #fcfbf8;
+  box-shadow: 0 10px 24px -10px rgba(16, 29, 34, 0.55);
+}
+
+/* 统一变量操控台 (Variable Manipulation Console, ≥20px) */
+.ym-analysis-root .yma-console {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 22px;
+  padding: 16px 22px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--yma-border);
+  box-shadow: 0 8px 26px -18px rgba(16, 29, 34, 0.14);
+  backdrop-filter: blur(16px);
+}
+
+.ym-analysis-root .yma-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(19px, 1.06vw, 21px);
+  font-weight: 700;
+  color: var(--yma-text);
+}
+
+.ym-analysis-root .yma-select,
+.ym-analysis-root .yma-input {
+  font-family: var(--yma-font);
+  font-size: clamp(19px, 1.06vw, 21px);
+  font-weight: 600;
+  color: var(--yma-text);
+  background: #ffffff;
+  border: 1.5px solid var(--yma-border-strong);
+  border-radius: 14px;
+  min-height: 48px;
+  padding: 8px 16px;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.ym-analysis-root .yma-select:focus,
+.ym-analysis-root .yma-input:focus {
+  border-color: var(--yma-accent);
+  box-shadow: 0 0 0 3px rgba(196, 58, 40, 0.14);
+}
+
+.ym-analysis-root .yma-pill-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  background: var(--yma-recess);
+  border-radius: 999px;
+  border: 1px solid var(--yma-border);
+}
+
+.ym-analysis-root .yma-pill-btn {
+  border: none;
+  background: transparent;
+  color: var(--yma-muted);
+  font-family: var(--yma-font);
+  font-size: clamp(18px, 1.02vw, 21px);
+  font-weight: 700;
+  min-height: 42px;
+  padding: 7px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ym-analysis-root .yma-pill-btn:hover {
+  color: var(--yma-text);
+}
+
+.ym-analysis-root .yma-pill-btn.is-active {
+  background: #ffffff;
+  color: var(--yma-text);
+  box-shadow: 0 3px 10px rgba(16, 29, 34, 0.14);
+}
+
+.ym-analysis-root .yma-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1.5px solid var(--yma-border-strong);
+  background: #ffffff;
+  color: var(--yma-text);
+  font-family: var(--yma-font);
+  font-size: clamp(19px, 1.05vw, 21px);
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ym-analysis-root .yma-action-btn:hover {
+  transform: translateY(-2px);
+  border-color: #101d22;
+  box-shadow: 0 10px 22px -12px rgba(16, 29, 34, 0.25);
+}
+
+.ym-analysis-root .yma-action-btn.is-primary {
+  background: linear-gradient(180deg, #d34633 0%, #bd3422 100%);
+  border-color: #9e2717;
+  color: #ffffff;
+  box-shadow: 0 12px 28px -10px rgba(196, 58, 40, 0.56);
+}
+
+.ym-analysis-root .yma-action-btn.is-primary:hover {
+  background: linear-gradient(180deg, #df4e3a 0%, #a92b1b 100%);
+}
+
+.ym-analysis-root .yma-action-btn.is-jade {
+  background: linear-gradient(180deg, #13746d 0%, #0e625c 100%);
+  border-color: #094a45;
+  color: #ffffff;
+  box-shadow: 0 12px 28px -10px rgba(14, 98, 92, 0.48);
+}
+
+/* 参数实验高精度触感滑杆 */
+.ym-analysis-root .yma-slider-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px 24px;
+  width: 100%;
+}
+
+.ym-analysis-root .yma-slider-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: #f9f7f2;
+  border: 1px solid var(--yma-border);
+}
+
+.ym-analysis-root .yma-slider-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: clamp(19px, 1.05vw, 21px);
+  font-weight: 700;
+}
+
+.ym-analysis-root .yma-slider-val {
+  font-family: var(--yma-mono);
+  font-size: clamp(20px, 1.15vw, 23px);
+  font-weight: 800;
+  color: var(--yma-accent);
+}
+
+.ym-analysis-root input[type="range"].yma-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #203d56 0%, #874e80 50%, #f2ac4c 100%);
+  outline: none;
+  cursor: pointer;
+}
+
+.ym-analysis-root input[type="range"].yma-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3.5px solid #c43a28;
+  box-shadow: 0 4px 12px rgba(16, 29, 34, 0.28);
+  transition: transform 150ms ease;
+}
+
+.ym-analysis-root input[type="range"].yma-range::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+}
+
+/* 核心舞台画布：主图占 66%–70% 绝对主导视觉空间，右侧辅助剖面占 30%–34% */
+.ym-analysis-root .yma-stage-card {
+  background: #ffffff;
+  border: 1px solid rgba(16, 29, 34, 0.13);
+  border-radius: 26px;
+  padding: clamp(22px, 2vw, 34px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 24px 56px -30px rgba(16, 29, 34, 0.18);
+  animation: yma-stage-enter 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ym-analysis-root .yma-focal-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.88fr) minmax(0, 1fr); /* ~65.3% vs 34.7% */
+  gap: clamp(22px, 2vw, 34px);
+  align-items: stretch;
+}
+
+@media (max-width: 1260px) {
+  .ym-analysis-root .yma-focal-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* 学术图版 a / b 标号与横向连续色标 (20px+) */
+.ym-analysis-root .yma-panel-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-bottom: 14px;
+}
+
+.ym-analysis-root .yma-ab-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #203d56;
+  color: #ffffff;
+  font-family: var(--yma-font);
+  font-size: 21px;
+  font-weight: 800;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.ym-analysis-root .yma-fig-heading {
+  font-size: clamp(21px, 1.28vw, 25px);
+  font-weight: 750;
+  color: #101d22;
+  margin: 0;
+}
+
+.ym-analysis-root .yma-colorbar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 260px;
+}
+
+.ym-analysis-root .yma-colorbar-title {
+  font-size: clamp(18px, 1.02vw, 20px);
+  font-weight: 700;
+  color: var(--stage-text);
+}
+
+.ym-analysis-root .yma-colorbar-ramp {
+  height: 16px;
+  border-radius: 5px;
+  background: linear-gradient(
+    90deg,
+    #387099 0%,
+    #7378b7 22%,
+    #b972b5 45%,
+    #e57e91 66%,
+    #ffa068 84%,
+    #ffdd77 100%
+  );
+  border: 1px solid rgba(32, 61, 86, 0.22);
+}
+
+.ym-analysis-root .yma-colorbar-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--yma-mono);
+  font-size: clamp(18px, 1vw, 20px);
+  font-weight: 700;
+  color: #203d56;
+}
+
+/* 3D 论文级矢量画布框体 */
+.ym-analysis-root .yma-3d-viewport {
+  position: relative;
+  width: 100%;
+  height: clamp(500px, 54vh, 650px);
+  background: #ffffff;
+  border: 1px solid rgba(32, 61, 86, 0.12);
+  border-radius: 20px;
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+}
+
+.ym-analysis-root .yma-3d-toolbar {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.ym-analysis-root .yma-3d-toolbar > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.ym-analysis-root .yma-chip-btn {
+  border: 1.5px solid rgba(32, 61, 86, 0.22);
+  background: rgba(255, 255, 255, 0.94);
+  color: #101d22;
+  font-family: var(--yma-font);
+  font-size: clamp(18px, 0.98vw, 20px);
+  font-weight: 700;
+  padding: 7px 16px;
+  min-height: 40px;
+  border-radius: 999px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: all 160ms ease;
+}
+
+.ym-analysis-root .yma-chip-btn:hover,
+.ym-analysis-root .yma-chip-btn.is-active {
+  background: #203d56;
+  border-color: #203d56;
+  color: #ffffff;
+}
+
+.ym-analysis-root .yma-3d-status {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: #f5f8fa;
+  border: 1px solid rgba(32, 61, 86, 0.14);
+  font-size: clamp(18px, 1.04vw, 21px);
+  font-weight: 600;
+  color: #101d22;
+}
+
+/* 空间山水地图舞台 */
+.ym-analysis-root .yma-map-viewport {
+  position: relative;
+  width: 100%;
+  min-height: 540px;
+  background:
+    radial-gradient(120% 95% at 50% 45%, #fbfaf6 0%, #ece6da 100%);
+  border: 1px solid rgba(16, 29, 34, 0.14);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+/* 巡查路线江岸流光脉冲动画 */
+@keyframes yma-route-flow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.ym-analysis-root .yma-route-pulse {
+  stroke-dasharray: 10 8;
+  animation: yma-route-flow 1.35s linear infinite;
+}
+
+/* 大屏高可读性表格 (20px) */
+.ym-analysis-root .yma-stage-table-wrap {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  border-radius: 18px;
+  border: 1px solid var(--yma-border);
+  background: #ffffff;
+}
+
+.ym-analysis-root .yma-stage-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: clamp(18px, 1.05vw, 21px);
+  line-height: 1.48;
+  font-variant-numeric: tabular-nums;
+}
+
+.ym-analysis-root .yma-stage-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 15px 18px;
+  text-align: left;
+  font-weight: 750;
+  font-size: clamp(18px, 1.02vw, 20px);
+  color: #203d56;
+  background: #f2efe7;
+  border-bottom: 1.5px solid rgba(16, 29, 34, 0.16);
+  white-space: nowrap;
+}
+
+.ym-analysis-root .yma-stage-table tbody td {
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(16, 29, 34, 0.08);
+  vertical-align: middle;
+}
+
+.ym-analysis-root .yma-stage-table tbody tr {
+  transition: background-color 150ms ease;
+}
+
+.ym-analysis-root .yma-stage-table tbody tr:hover {
+  background-color: rgba(14, 98, 92, 0.06);
+}
+
+.ym-analysis-root .yma-stage-table .num {
+  font-family: var(--yma-mono);
+  text-align: right;
+  font-weight: 650;
+}
+
+/* 徽章与提示框 (≥18–20px) */
+.ym-analysis-root .yma-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: clamp(18px, 0.96vw, 20px);
+  font-weight: 700;
+  background: #eef2f5;
+  color: #203d56;
+  border: 1px solid rgba(32, 61, 86, 0.18);
+}
+
+.ym-analysis-root .yma-tag-jade {
+  background: rgba(14, 98, 92, 0.11);
+  color: #094a45;
+  border-color: rgba(14, 98, 92, 0.28);
+}
+
+.ym-analysis-root .yma-tag-cinnabar {
+  background: rgba(196, 58, 40, 0.11);
+  color: #9e2717;
+  border-color: rgba(196, 58, 40, 0.28);
+}
+
+.ym-analysis-root .yma-tag-gold {
+  background: rgba(214, 152, 56, 0.16);
+  color: #7c4d08;
+  border-color: rgba(214, 152, 56, 0.34);
+}
+
+/* 跨篇章衔接底部导航桥 */
+.ym-analysis-root .yma-bridge-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  padding: 20px 28px;
+  border-radius: 22px;
+  background:
+    radial-gradient(90% 140% at 0% 50%, rgba(14, 98, 92, 0.14) 0%, transparent 60%),
+    linear-gradient(135deg, #101f26 0%, #0a141a 100%);
+  color: #f5f1e8;
+  box-shadow: 0 20px 48px -24px rgba(10, 20, 26, 0.6);
+}
+
+/* 全屏大屏展演灯箱 (Fullscreen Stage Modal) */
+.ym-analysis-root .yma-fullscreen-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  background: rgba(8, 16, 22, 0.82);
+  backdrop-filter: blur(12px);
+  padding: clamp(18px, 2.2vw, 40px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ym-analysis-root .yma-fullscreen-sheet {
+  width: min(2160px, 97vw);
+  max-height: 94vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 28px;
+  padding: clamp(24px, 2.2vw, 40px);
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.5);
+}
+
+/* 右侧研究档案与字段字典抽屉 (20px+) */
+.ym-analysis-root .yma-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 920;
+  background: rgba(8, 16, 22, 0.48);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.ym-analysis-root .yma-drawer {
+  width: min(900px, 95vw);
+  height: 100%;
+  background: var(--yma-panel);
+  border-left: 1px solid var(--yma-border-strong);
+  box-shadow: -24px 0 68px rgba(0, 0, 0, 0.28);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ym-analysis-root .yma-drawer-header {
+  padding: 24px 32px 18px;
+  border-bottom: 1px solid var(--yma-border);
+  background: #ffffff;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ym-analysis-root .yma-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 32px 42px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@keyframes yma-stage-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ym-analysis-root .yma-route-pulse,
+  .ym-analysis-root .yma-stage-card {
+    animation: none !important;
+  }
+}

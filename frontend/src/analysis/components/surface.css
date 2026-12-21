@@ -1,0 +1,28 @@
+.ym-analysis-root .folio .paper-figure .yma-chip-btn {
+  display: inline-flex; align-items: center; justify-content:center; gap:.28em;
+  border: 1px solid var(--folio-line); font-size:var(--folio-body); line-height:1;
+  background:var(--stage-glass); color:var(--stage-text); border-radius:8px; padding:.3em .65em;
+}
+.ym-analysis-root .folio .paper-figure .yma-chip-btn.is-active {
+  border-color:#f0d7a4; color:#092630; background:#f0d7a4;
+}
+.ym-analysis-root .folio .paper-figure .yma-chip-btn:hover { border-color:var(--folio-gold) }
+.paper-figure .paper-mesh, .paper-figure .paper-probe { display:block; position:absolute; inset:0; width:100%; height:100% }
+.paper-figure .paper-mesh { cursor:grab; touch-action:none }
+.paper-figure .paper-mesh:focus-visible { outline:2px solid var(--folio-gold);outline-offset:-2px; border-radius:10px }
+.paper-figure .paper-probe { pointer-events:none }
+.ym-analysis-root .folio .paper-figure .yma-3d-status { min-height:1.9em; line-height:1.4 }
+.ym-analysis-root .folio .paper-dialog {
+  margin:auto; inset:0; width:min(95vw,2180px); max-width:100vw; max-height:100dvh;
+  padding:clamp(12px,1.7vw,36px); background:radial-gradient(ellipse,#103340,#061b24); border:1px solid var(--stage-line); border-radius:18px; color:var(--stage-text);
+}
+.paper-dialog::backdrop { background:#001613ab; backdrop-filter:blur(7px) }
+.ym-analysis-root .folio .paper-dialog .yma-3d-viewport { height: min(79dvh, calc(100dvh - 145px)) }
+@media(max-width:540px){
+  .ym-analysis-root .folio .paper-figure .yma-3d-toolbar,
+  .ym-analysis-root .folio .paper-figure .yma-3d-toolbar>div {gap:4px}
+  .ym-analysis-root .folio .paper-figure .yma-chip-btn {padding:.3em .44em}
+}
+@media(max-width:380px){
+  .ym-analysis-root .folio .paper-figure .yma-chip-btn svg {display:none}
+}

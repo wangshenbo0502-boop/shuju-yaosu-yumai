@@ -1,0 +1,770 @@
+/* ==========================================================================
+   渝脉 · YÙMÀI — Revision-2 Giant-Screen Editorial Design System
+   Soul: 遇见重庆 · 读懂重庆 · 预见重庆 · 服务重庆
+   Aesthetic: Oriental Mountain-River Poetics × Futuristic Cyber-Mountain Chongqing
+              × Apple Keynote Spatial Restraint
+   Primary Target: 1920×1080 Giant-Screen Defense Projection (Readable at 1/4 Scale)
+   ========================================================================== */
+
+:root {
+  /* ---- Agreed Core Semantic Tokens (Shared Contract with Carbon) ---- */
+  --ym-bg: #f6f3ec;
+  --ym-panel: #fdfcf9;
+  --ym-text: #0f1d26;
+  --ym-muted: #455964;
+  --ym-border: rgba(15, 29, 38, 0.11);
+  --ym-accent: #c83b28;
+  --ym-font: "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei UI", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  /* ---- Scientific & Editorial Data Series Palette ---- */
+  --ym-series-1: #0d625b; /* Jialing Deep Jade: Observed Truth */
+  --ym-series-2: #c83b28; /* Hongya Cinnabar: Primary Model / Highlight */
+  --ym-series-3: #d48922; /* Lantern Warm Amber-Gold: Confidence Band / Peak */
+  --ym-series-4: #435c7a; /* Mountain Mist Indigo: Baseline / Reference */
+  --ym-series-5: #7c4d74; /* Dusk Plum: Auxiliary / Variance */
+
+  /* ---- Giant-Screen Projection Typography Scale (1920×1080 Primary) ---- */
+  --ym-font-display: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --ym-font-sans: var(--ym-font);
+  --ym-font-mono: "SF Mono", "Cascadia Code", "JetBrains Mono", "Consolas", ui-monospace, monospace;
+
+  --ym-size-hero: clamp(4.25rem, 5.6vw, 7.25rem);      /* 72–116px Homepage Hero */
+  --ym-size-title: clamp(2.45rem, 3.1vw, 4.0rem);      /* 44–64px Chapter Main Title */
+  --ym-size-section: clamp(1.75rem, 2.15vw, 2.75rem);  /* 32–44px Section Title */
+  --ym-size-kpi: clamp(3.15rem, 4.25vw, 5.75rem);      /* 56–92px Core Numbers */
+  --ym-size-body: clamp(1.25rem, 1.38vw, 1.85rem);     /* 24–28px Primary Body */
+  --ym-size-nav: clamp(1.125rem, 1.22vw, 1.55rem);     /* 20–25px Nav & Major Actions */
+  --ym-size-aux: clamp(1.0625rem, 1.06vw, 1.35rem);    /* 18–22px Aux / Labels / Charts */
+
+  /* ---- Ba-Yu Material & Spatial Surface Tokens ---- */
+  --ym-bg-elevated: #ffffff;
+  --ym-bg-recess: #ece7dc;
+  --ym-bg-glass: rgba(253, 252, 249, 0.86);
+  --ym-border-strong: rgba(15, 29, 38, 0.22);
+  --ym-accent-hover: #ad2e1e;
+  --ym-accent-soft: rgba(200, 59, 40, 0.11);
+  --ym-gold: #e5a33c;
+  --ym-gold-soft: rgba(229, 163, 60, 0.14);
+  --ym-jade: #0d625b;
+  --ym-jade-soft: rgba(13, 98, 91, 0.11);
+
+  /* ---- Chongqing Blue-Hour Nocturnal Stage Tokens (Chapter 01) ---- */
+  --ym-stage-bg: #050b12;
+  --ym-stage-bg-mid: #091522;
+  --ym-stage-surface: rgba(8, 19, 30, 0.72);
+  --ym-stage-surface-strong: rgba(6, 15, 24, 0.88);
+  --ym-stage-text: #f7f3eb;
+  --ym-stage-muted: rgba(240, 234, 223, 0.78);
+  --ym-stage-border: rgba(246, 238, 224, 0.15);
+  --ym-stage-border-strong: rgba(246, 238, 224, 0.30);
+
+  /* ---- Architectural Proportions & Motion Curves ---- */
+  --ym-nav-height: 86px;
+  --ym-radius-sm: 14px;
+  --ym-radius-md: 20px;
+  --ym-radius-lg: 28px;
+  --ym-radius-pill: 999px;
+
+  --ym-shadow-panel:
+    0 1px 0 rgba(255, 255, 255, 0.92) inset,
+    0 2px 8px rgba(15, 29, 38, 0.035),
+    0 22px 52px -28px rgba(15, 29, 38, 0.14);
+  --ym-shadow-hover:
+    0 1px 0 rgba(255, 255, 255, 0.98) inset,
+    0 8px 20px rgba(15, 29, 38, 0.065),
+    0 32px 64px -30px rgba(15, 29, 38, 0.2);
+  --ym-shadow-stage:
+    0 1px 0 rgba(255, 255, 255, 0.14) inset,
+    0 28px 72px -20px rgba(0, 0, 0, 0.82);
+
+  --ym-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ym-ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+  --ym-ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ym-ease-spring: cubic-bezier(0.34, 1.38, 0.64, 1);
+}
+
+@media (max-width: 1440px) {
+  :root {
+    --ym-nav-height: 76px;
+  }
+}
+
+/* ==========================================================================
+   Global Projection Base — Zero Micro-Text Defaults
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--ym-font);
+  background-color: var(--ym-bg);
+  color: var(--ym-text);
+  font-size: clamp(18px, 1.05vw, 22px);
+  line-height: 1.58;
+  font-feature-settings: "tnum" 1;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(200, 59, 40, 0.18);
+  color: var(--ym-text);
+}
+
+/* ==========================================================================
+   1. ym-page — Spacious Editorial Museum Canvas (Generous Whitespace)
+   ========================================================================== */
+
+.ym-page {
+  width: 100%;
+  max-width: min(1800px, 100%);
+  margin: 0 auto;
+  padding: clamp(28px, 2.8vw, 52px) clamp(28px, 3.6vw, 68px) clamp(56px, 4.5vw, 96px);
+  color: var(--ym-text);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 2.6vw, 44px);
+  animation: ym-page-enter 520ms var(--ym-ease-cinematic) both;
+}
+
+@media (min-width: 2200px) {
+  .ym-page {
+    max-width: 2200px;
+    padding: 56px 84px 104px;
+    gap: 48px;
+  }
+}
+
+@media (max-width: 1440px) {
+  .ym-page {
+    padding: 22px 32px 56px;
+    gap: 24px;
+  }
+}
+
+/* ==========================================================================
+   2. ym-title — Monumental Chapter Typography (44–64px at 1920px)
+   ========================================================================== */
+
+.ym-title {
+  font-family: var(--ym-font-display);
+  font-size: var(--ym-size-title);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.028em;
+  color: var(--ym-text);
+  margin: 0;
+  text-wrap: balance;
+}
+
+.ym-subtitle {
+  font-family: var(--ym-font);
+  font-size: var(--ym-size-body);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ym-muted);
+  margin: 0;
+  max-width: 56ch;
+}
+
+.ym-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--ym-font-mono);
+  font-size: var(--ym-size-aux);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ym-accent);
+}
+
+.ym-kicker::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--ym-accent), var(--ym-gold));
+}
+
+.ym-section-title {
+  font-family: var(--ym-font-display);
+  font-size: var(--ym-size-section);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.022em;
+  color: var(--ym-text);
+  margin: 0;
+}
+
+/* ==========================================================================
+   3. ym-panel — Tactile Editorial Gallery Surface
+   ========================================================================== */
+
+.ym-panel {
+  position: relative;
+  background: linear-gradient(180deg, #ffffff 0%, var(--ym-panel) 100%);
+  border: 1px solid var(--ym-border);
+  border-radius: var(--ym-radius-lg);
+  padding: clamp(24px, 2.4vw, 42px);
+  box-shadow: var(--ym-shadow-panel);
+  transition:
+    border-color 280ms var(--ym-ease-smooth),
+    box-shadow 360ms var(--ym-ease-out),
+    transform 360ms var(--ym-ease-out);
+}
+
+.ym-panel:hover {
+  border-color: rgba(15, 29, 38, 0.18);
+}
+
+.ym-panel-elevated {
+  background: var(--ym-bg-elevated);
+  box-shadow: var(--ym-shadow-hover);
+}
+
+.ym-panel-dark {
+  background:
+    radial-gradient(100% 90% at 18% 0%, rgba(13, 98, 91, 0.24) 0%, transparent 56%),
+    radial-gradient(90% 80% at 88% 100%, rgba(229, 163, 60, 0.15) 0%, transparent 56%),
+    linear-gradient(160deg, #091724 0%, #050b12 100%);
+  border: 1px solid var(--ym-stage-border);
+  color: var(--ym-stage-text);
+  box-shadow: var(--ym-shadow-stage);
+}
+
+.ym-panel-accent {
+  background: linear-gradient(
+    135deg,
+    rgba(200, 59, 40, 0.05) 0%,
+    rgba(229, 163, 60, 0.04) 55%,
+    #fdfcf9 100%
+  );
+  border-color: rgba(200, 59, 40, 0.22);
+}
+
+.ym-panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 28px;
+  margin-bottom: clamp(20px, 1.8vw, 30px);
+  padding-bottom: clamp(14px, 1.3vw, 22px);
+  border-bottom: 1px solid var(--ym-border);
+}
+
+/* ==========================================================================
+   4. ym-toolbar — Large-Screen Segmented Control Bar (20–24px)
+   ========================================================================== */
+
+.ym-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 14px;
+  padding: 12px 16px;
+  background: rgba(253, 252, 249, 0.9);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid var(--ym-border);
+  border-radius: var(--ym-radius-md);
+  box-shadow: 0 4px 16px -6px rgba(15, 29, 38, 0.07);
+}
+
+.ym-toolbar select,
+.ym-toolbar input[type="text"],
+.ym-toolbar input[type="search"],
+.ym-toolbar input[type="date"] {
+  font-family: var(--ym-font);
+  font-size: var(--ym-size-aux);
+  font-weight: 600;
+  color: var(--ym-text);
+  background: var(--ym-bg-elevated);
+  border: 1.5px solid var(--ym-border-strong);
+  border-radius: var(--ym-radius-sm);
+  padding: 11px 18px;
+  min-height: 50px;
+  outline: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.ym-toolbar select:focus,
+.ym-toolbar input:focus {
+  border-color: var(--ym-accent);
+  box-shadow: 0 0 0 3.5px var(--ym-accent-soft);
+}
+
+/* ==========================================================================
+   5. ym-button — Apple Keynote Tactile Trigger (20–24px)
+   ========================================================================== */
+
+.ym-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 12px 24px;
+  border-radius: var(--ym-radius-pill);
+  border: 1.5px solid var(--ym-border-strong);
+  background: var(--ym-bg-elevated);
+  color: var(--ym-text);
+  font-family: var(--ym-font);
+  font-size: var(--ym-size-nav);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  text-decoration: none;
+  transition:
+    background-color 220ms var(--ym-ease-smooth),
+    border-color 220ms var(--ym-ease-smooth),
+    color 220ms var(--ym-ease-smooth),
+    transform 220ms var(--ym-ease-spring),
+    box-shadow 260ms var(--ym-ease-out);
+}
+
+.ym-button:hover:not(:disabled) {
+  background: var(--ym-bg-recess);
+  border-color: rgba(15, 29, 38, 0.34);
+  transform: translateY(-1.5px);
+  box-shadow: 0 10px 24px -12px rgba(15, 29, 38, 0.25);
+}
+
+.ym-button:active:not(:disabled) {
+  transform: translateY(0) scale(0.975);
+}
+
+.ym-button:focus-visible {
+  outline: 3px solid var(--ym-accent);
+  outline-offset: 3px;
+}
+
+.ym-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.ym-button.ym-button-primary,
+.ym-button[data-variant="primary"] {
+  background: linear-gradient(180deg, #d84834 0%, var(--ym-accent) 100%);
+  border-color: #a62b1b;
+  color: #ffffff;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.28) inset,
+    0 14px 32px -12px rgba(200, 59, 40, 0.62);
+}
+
+.ym-button.ym-button-primary:hover:not(:disabled),
+.ym-button[data-variant="primary"]:hover:not(:disabled) {
+  background: linear-gradient(180deg, #e4503b 0%, #b5301f 100%);
+  border-color: #8f2214;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.34) inset,
+    0 18px 38px -12px rgba(200, 59, 40, 0.72);
+}
+
+.ym-button.active,
+.ym-button.is-active,
+.ym-button[aria-pressed="true"],
+.ym-button[aria-selected="true"],
+.ym-button[data-active="true"] {
+  background: var(--ym-text);
+  border-color: var(--ym-text);
+  color: #fdfcf9;
+  box-shadow: 0 10px 24px -10px rgba(15, 29, 38, 0.58);
+}
+
+.ym-button.ym-button-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ym-muted);
+}
+
+.ym-button.ym-button-ghost:hover:not(:disabled) {
+  background: rgba(15, 29, 38, 0.06);
+  color: var(--ym-text);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.ym-button.ym-button-glass {
+  background: rgba(247, 243, 235, 0.11);
+  border: 1.5px solid rgba(247, 243, 235, 0.28);
+  color: var(--ym-stage-text);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.18) inset,
+    0 12px 32px -14px rgba(0, 0, 0, 0.65);
+}
+
+.ym-button.ym-button-glass:hover:not(:disabled) {
+  background: rgba(247, 243, 235, 0.20);
+  border-color: rgba(247, 243, 235, 0.48);
+  color: #ffffff;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.28) inset,
+    0 16px 36px -12px rgba(0, 0, 0, 0.72);
+}
+
+/* ==========================================================================
+   6. ym-metric — Monumental Keynote KPI Block (56–92px Core Numbers)
+   ========================================================================== */
+
+.ym-metric {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: clamp(22px, 2vw, 34px);
+  background: linear-gradient(180deg, #ffffff 0%, var(--ym-panel) 100%);
+  border: 1px solid var(--ym-border);
+  border-radius: var(--ym-radius-md);
+  box-shadow: var(--ym-shadow-panel);
+  transition: border-color 240ms ease, transform 280ms var(--ym-ease-out);
+}
+
+.ym-metric:hover {
+  border-color: rgba(15, 29, 38, 0.22);
+  transform: translateY(-2px);
+}
+
+.ym-metric-label {
+  font-size: var(--ym-size-aux);
+  font-weight: 600;
+  color: var(--ym-muted);
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+}
+
+.ym-metric-value,
+.ym-metric strong {
+  font-family: var(--ym-font);
+  font-size: var(--ym-size-kpi);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.032em;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  color: var(--ym-text);
+}
+
+.ym-metric-unit {
+  font-family: var(--ym-font);
+  font-size: clamp(1.18rem, 1.35vw, 1.65rem);
+  font-weight: 600;
+  color: var(--ym-muted);
+  margin-left: 8px;
+}
+
+.ym-metric-sub,
+.ym-metric small {
+  font-size: var(--ym-size-aux);
+  line-height: 1.48;
+  color: var(--ym-muted);
+}
+
+.ym-panel-dark .ym-metric {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--ym-stage-border);
+  box-shadow: none;
+}
+
+.ym-panel-dark .ym-metric-value,
+.ym-panel-dark .ym-metric strong {
+  color: var(--ym-stage-text);
+}
+
+.ym-panel-dark .ym-metric-label,
+.ym-panel-dark .ym-metric-sub,
+.ym-panel-dark .ym-metric small {
+  color: var(--ym-stage-muted);
+}
+
+/* ==========================================================================
+   7. ym-table — Stage-Readable Editorial Table (18–21px Minimum!)
+   ========================================================================== */
+
+.ym-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--ym-radius-md);
+  border: 1px solid var(--ym-border);
+  background: var(--ym-bg-elevated);
+}
+
+.ym-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--ym-size-aux);
+  line-height: 1.5;
+  color: var(--ym-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.ym-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 16px 20px;
+  text-align: left;
+  font-weight: 700;
+  font-size: var(--ym-size-aux);
+  color: var(--ym-muted);
+  background: #f0ece2;
+  border-bottom: 1.5px solid rgba(15, 29, 38, 0.16);
+  white-space: nowrap;
+}
+
+.ym-table tbody td {
+  padding: 15px 20px;
+  border-bottom: 1px solid rgba(15, 29, 38, 0.08);
+  vertical-align: middle;
+}
+
+.ym-table tbody tr {
+  transition: background-color 150ms ease;
+}
+
+.ym-table tbody tr:hover {
+  background-color: rgba(13, 98, 91, 0.05);
+}
+
+.ym-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.ym-table .num,
+.ym-table td[data-num="true"] {
+  font-family: var(--ym-font-mono);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   8. Editorial Badges, Callouts, Grids & Helpers (18px+ Baseline)
+   ========================================================================== */
+
+.ym-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: var(--ym-radius-pill);
+  font-size: clamp(1rem, 0.96vw, 1.18rem);
+  font-weight: 600;
+  line-height: 1.2;
+  background: var(--ym-bg-recess);
+  color: var(--ym-text);
+  border: 1px solid var(--ym-border);
+}
+
+.ym-badge-jade {
+  background: var(--ym-jade-soft);
+  color: #094943;
+  border-color: rgba(13, 98, 91, 0.26);
+}
+
+.ym-badge-accent {
+  background: var(--ym-accent-soft);
+  color: #9e2717;
+  border-color: rgba(200, 59, 40, 0.26);
+}
+
+.ym-badge-gold {
+  background: var(--ym-gold-soft);
+  color: #825008;
+  border-color: rgba(212, 137, 34, 0.30);
+}
+
+.ym-callout {
+  padding: 20px 24px;
+  border-radius: var(--ym-radius-md);
+  border-left: 4px solid var(--ym-series-1);
+  background: rgba(13, 98, 91, 0.055);
+  color: var(--ym-text);
+  font-size: var(--ym-size-aux);
+  line-height: 1.6;
+}
+
+.ym-callout-warn {
+  border-left-color: var(--ym-series-3);
+  background: rgba(212, 137, 34, 0.085);
+}
+
+.ym-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 2vw, 32px);
+}
+
+.ym-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2vw, 32px);
+}
+
+.ym-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(18px, 1.8vw, 28px);
+}
+
+@media (max-width: 1280px) {
+  .ym-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 980px) {
+  .ym-grid-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 820px) {
+  .ym-grid-2,
+  .ym-grid-4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.ym-font-display {
+  font-family: var(--ym-font-display);
+}
+
+.ym-font-mono {
+  font-family: var(--ym-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.ym-font-kpi {
+  font-family: var(--ym-font);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+/* ==========================================================================
+   9. Cinematic Motion Choreography & Reduced Motion Respect
+   ========================================================================== */
+
+@keyframes ym-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ym-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ym-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateX(32px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes ym-pulse-ring {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.85;
+  }
+  75% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes ym-float-breath {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.ym-reveal-1 {
+  animation: ym-fade-up 720ms var(--ym-ease-cinematic) 80ms both;
+}
+.ym-reveal-2 {
+  animation: ym-fade-up 780ms var(--ym-ease-cinematic) 180ms both;
+}
+.ym-reveal-3 {
+  animation: ym-fade-up 820ms var(--ym-ease-cinematic) 280ms both;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(15, 29, 38, 0.22);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 29, 38, 0.38);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

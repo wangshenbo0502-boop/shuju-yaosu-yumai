@@ -1,0 +1,34 @@
+{
+  "name": "yumai-chongqing-tourism-cockpit",
+  "private": true,
+  "version": "7.0.0",
+  "description": "渝脉 · 重庆城市文旅消费需求预测与旅游资源智能配置决策舱 (第四届全国大学生数据要素素质大赛 重庆赛区02题)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "tsc --noEmit && vite build",
+    "start": "node scripts/serve.mjs",
+    "verify": "node scripts/serve.mjs --check"
+  },
+  "dependencies": {
+    "@types/three": "^0.187.0",
+    "echarts": "^5.6.0",
+    "gsap": "^3.15.1",
+    "html-to-image": "^1.11.13",
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.14",
+    "@types/react": "^19.0.8",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.0.14",
+    "typescript": "~5.7.2",
+    "vite": "^6.2.2"
+  }
+}
