@@ -61,7 +61,8 @@ function Readout({figure,probe,shown,band,release,onSelect}:{
 
 export function ForecastVolume({figure,onSelect,legendExtra,hidden,onHide,showBand=false,onBand}:Props){
   const el=useRef<HTMLCanvasElement>(null);
-  const orbit=useRef<Orbit>({...defaultOrbit});
+  const homePose=figure.kind==='replay'?{yaw:10,pitch:47}:defaultOrbit;
+  const orbit=useRef<Orbit>({...homePose});
   const previous=useRef<{figure:ForecastFigure;layout:Layout}|null>(null);
   const reset=useRef<()=>void>(()=>{});
   const release=useRef<()=>void>(()=>{});
@@ -99,8 +100,8 @@ export function ForecastVolume({figure,onSelect,legendExtra,hidden,onHide,showBa
       if(flight){
         const t=limit((now-flight.start)/380,0,1);
         const k=(1-t)**3;
-        pose.pitch=defaultOrbit.pitch+k*(flight.from.pitch-defaultOrbit.pitch);
-        pose.yaw=defaultOrbit.yaw+k*(flight.from.yaw-defaultOrbit.yaw);
+        pose.pitch=homePose.pitch+k*(flight.from.pitch-homePose.pitch);
+        pose.yaw=homePose.yaw+k*(flight.from.yaw-homePose.yaw);
         if(t===1)flight=null;
       }
       const w=canvas.clientWidth,h=canvas.clientHeight;
@@ -165,7 +166,7 @@ export function ForecastVolume({figure,onSelect,legendExtra,hidden,onHide,showBa
     };
     const home=()=>{
       clear();
-      if(reduced)Object.assign(pose,defaultOrbit);
+      if(reduced)Object.assign(pose,homePose);
       else flight={from:{...pose},start:performance.now()};
       schedule();
     };

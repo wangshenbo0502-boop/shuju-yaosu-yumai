@@ -1,0 +1,14 @@
+.rw-chart .rw-plane{flex:1;position:relative;min-height:0;overflow:hidden}
+.rw-chart .rw-plane svg{position:absolute;inset:0;font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;user-select:none}
+.rw-chart .rw-key{display:flex;align-items:center;gap:1.25em;white-space:nowrap}
+.rw-chart .rw-key span{display:flex;align-items:center;gap:.48em}
+.rw-chart .rw-key span::before{content:'';width:1.15em;height:.48em;border-radius:2px;transform:skewX(-30deg);background:currentColor}
+.rw-chart .rw-step{cursor:pointer;outline:none}
+.rw-chart .rw-step:focus-visible .rw-hit{stroke:#ffda91;stroke-width:1.5;stroke-dasharray:5 5;fill:#ffefbf09}
+.rw-chart .rw-measure{paint-order:stroke;stroke:#09222e;stroke-width:4px;stroke-linejoin:round}
+@media (max-width:640px){.rw-chart .rw-key{font-size:13px;gap:.65em}.rw-chart .insight-plot-title b{font-size:14px}}
+@media (max-width:415px){.rw-chart .rw-key span::before{display:none}.rw-chart .rw-key{gap:.45em}}
+@media (prefers-reduced-motion:no-preference){
+  .rw-chart .rw-surface{animation:rw-cascade .65s cubic-bezier(.16,.72,.23,1)}
+  @keyframes rw-cascade{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+}

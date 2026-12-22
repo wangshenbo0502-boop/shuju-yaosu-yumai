@@ -8,6 +8,7 @@ import { formatNum, formatPct, formatSignedNum } from '../dataLoader';
 import { EChartPanel } from '../components/EChartPanel';
 import { Animated, InsightDetail } from './InsightControls';
 import { EvidencePlot } from './EvidencePlot';
+import { RevisionWaterfall } from './RevisionWaterfall';
 
 interface TemporalProps {
   insights:InsightsBundle;
@@ -194,10 +195,8 @@ export const TemporalEvidence:React.FC<TemporalProps>=({insights,onViewSite,onVi
         rows={holidays.map(r=>({id:r.节日,label:r.节日,values:[r.相对变化百分比],
           description:r.节日+' · 浏览 '+formatNum(r.浏览次数)+' 次 · 基准 '+formatNum(r.基准合计,1)+' 次 · '+formatSignedNum(r.相对变化百分比,2)+'%'}))}/>:
       <p>未加载节假日对照数据。</p>:
-      edited?<EvidencePlot key="revision" title={'12 月 18 日 · '+level+'修订增减（人次）'} unit="" digits={0}
-        focus={edited.序列} choose={setRevision}
-        rows={changes.map(r=>({id:r.序列,label:editName(r),values:[r.变化],description:editName(r)+' · 首见 '+
-          formatNum(r.首见人次)+' 人次 · 修订 '+formatNum(r.人次)+' 人次 · '+formatSignedNum(r.变化)+' 人次'}))}/>:
+      edited?<RevisionWaterfall rows={changes} level={level} first={overview.visits18First}
+        last={overview.visits18Reread} focus={edited.序列} choose={setRevision}/>:
       <p>未加载修订数据。</p>}
     </div>
     <footer className="folio-rail insight-rail">

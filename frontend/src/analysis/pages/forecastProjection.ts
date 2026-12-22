@@ -1,4 +1,5 @@
 import {formatNum} from '../dataLoader';
+import {paintSection} from './forecastRelief';
 import type {ForecastFigure,Tone} from './forecastCharts';
 
 type XY=[number,number];
@@ -45,8 +46,11 @@ export function chartLayout(figure:ForecastFigure,shown:boolean[],interval:boole
   const showBand=!!(band&&interval&&shown[focusLayer]);
   if(showBand)values.push(...band!);
   const count=shown.filter(Boolean).length;
+  // The measured series faces the viewer so its trough is never behind
+  // the forecast curtain. Legend and tooltip ordering stay unchanged.
+  const order=kind==='replay'?[...shown.keys()].slice(1).concat(0):[...shown.keys()];
   const lanes=shown.map((_,j)=>{
-    const rank=shown.slice(0,j).filter(Boolean).length;
+    const rank=order.slice(0,order.indexOf(j)).filter(k=>shown[k]).length;
     const span=count>=3?.84:.64;
     return count===1?.5:.5+span*(.5-Math.min(rank,count-1)/Math.max(1,count-1));
   });
@@ -119,11 +123,12 @@ export function drawForecast(ctx:CanvasRenderingContext2D,w:number,h:number,
   figure:ForecastFigure,orbit:Orbit,hover:number,layout:Layout){
   const {columns,layers,kind,active,band,focusLayer}=figure;
   const n=columns.length,city=kind==='city',scores=kind==='scores',monthly=kind==='monthly';
+  const relief=scores||kind==='replay';
   const hits:Hit[]=[];
   ctx.clearRect(0,0,w,h);
   if(n===0||w<16||h<16)return hits;
   const small=w<520;
-  const fs=limit(Math.min(w/50,h/22.5),small?12:14,24);
+  const fs=limit(Math.min(w/(scores?62:50),h/(relief?21:22.5)),small?12:14,24);
   const font=(size=fs,weight=540)=>weight+' '+size+'px "Segoe UI", "Microsoft YaHei", sans-serif';
   const label=(s:string,x:number,y:number,align:CanvasTextAlign='center',color=muted,size=fs,weight=540,rotation=0)=>{
     ctx.save();ctx.translate(x,y);ctx.rotate(rotation);ctx.font=font(size,weight);ctx.textAlign=align;ctx.textBaseline='middle';
@@ -156,17 +161,18 @@ export function drawForecast(ctx:CanvasRenderingContext2D,w:number,h:number,
   const hit=([x,y]:XY,column:number,layer:number,radius=limit(fs*1.04,14,23),sample?:XY)=>
     hits.push({x,y,column,layer,radius,sample});
 
-  const {low,high,levels,lanes,alpha,first}=layout;
+  const {low,high,levels,alpha,first}=layout;
+  const lanes=layout.lanes.map(y=>scores?.055+(y-.18)*.98:relief?.03+(y-.08)*.96:y);
   const unit=(v:number)=>city?Math.log10(1+v)/Math.log10(1+high):(v-low)/(high-low);
   const tickName=(v:number)=>city?formatNum(v):compact(v);
   ctx.font=font();
   const padL=Math.ceil(Math.max(...levels.map(t=>ctx.measureText(tickName(t.value)).width)))+.9*fs;
-  const padB=fs*(scores&&!small?6.9:city?3.35:2.24);
+  const padB=fs*(scores&&!small?3.74:city?3.35:2.24);
   const padR=fs*(city?1.75:1.57);
-  const padT=fs*1.92;
+  const padT=fs*(relief?2.05:1.92);
   const yaw=orbit.yaw*radians,pitch=orbit.pitch*radians;
   const cx=Math.cos(yaw),sx=Math.sin(yaw),cz=Math.cos(pitch),sz=Math.sin(pitch);
-  const depth=scores?.48:.7,height=.8;
+  const depth=scores?.65:relief?.82:.7,height=relief?1:.8;
   const scaleX=(w-padL-padR)/(cx+depth*Math.abs(sx));
   const scaleY=(h-padB-padT)/(sz*(Math.abs(sx)+depth*cx)+height*cz);
   // A single orthographic 3D projection drives the ticks, the individual
@@ -180,13 +186,14 @@ export function drawForecast(ctx:CanvasRenderingContext2D,w:number,h:number,
   const point=(i:number,j:number,v:number):XY=>P(x(i),lanes[j],unit(v));
   ctx.lineCap='round';ctx.lineJoin='round';
   const wall=sx<0?1:0;
-  const grid='#acdedc36',rim='#b6e5e480';
+  const grid=relief?'#a9ddde2a':'#acdedc36',rim=relief?'#b6e5e46a':'#b6e5e480';
   const floor=[P(0,0,0),P(1,0,0),P(1,1,0),P(0,1,0)];
-  path(floor,rim,1,undefined,gradient(P(.5,1,0),P(.5,0,0),'#83d1c621','#09525156','#b9ebd223'));
+  path(floor,rim,1,undefined,relief?gradient(P(.5,1,0),P(.5,0,0),'#5499af24','#1c464e5c','#22555461'):
+    gradient(P(.5,1,0),P(.5,0,0),'#83d1c621','#09525156','#b9ebd223'));
   // A soft footprint for each measured sample, clipped to the horizontal
   // plane. Its long axis follows time, while depth is fixed to the series.
   // No light is projected across the blank day between cutoff and target.
-  if(kind==='replay'||kind==='experiment'){
+  if(kind==='experiment'){
     ctx.save();
     ctx.clip();
     const dx=(floor[1][0]-floor[0][0])/span;
@@ -248,17 +255,24 @@ export function drawForecast(ctx:CanvasRenderingContext2D,w:number,h:number,
     }
     if(!scores||selected)line(rear,P(xp,1,1),grid,.85);
     const text=city?tickName(levels[i].value):scores&&small?String(i+1):columns[i].label;
-    const baseline:XY=[front[0],front[1]+fs*(longScores?.75:1.18)];
+    const baseline:XY=[front[0],front[1]+fs*(longScores?1.04:1.18)];
     if(city&&small&&i%2&&i!==dates.length-1)return;
     if(scores&&small&&i%step&&!selected&&!targeted)return;
     if(!city&&(small||!scores)&&featured>=0&&i!==featured&&Math.abs(i-featured)<step)return;
     if(!targeted&&!selected&&cutoff!=null&&!observed&&Math.abs(i-cutoff)<step&&Math.abs(cutoff-featured)>=step)return;
-    const size=scores?fs*.95:fs;
-    label(text,...baseline,longScores?'right':'center',color,size,selected||targeted||observed?710:520,longScores?-1.02:0);
+    const size=longScores?Math.min(fs*.97,Math.max(11,cx*scaleX/n/3.32)):fs;
+    if(longScores){
+      // Horizontal names keep adjacent methods readable at presentation distance.
+      const breaks:Record<string,number>={'基线加馆历':2,'日型与同周':2,'同日型中位':3,'最近三日中位':2,'上周同日或中位':4};
+      const at=breaks[text]??Math.ceil(text.length/2);
+      const lines=[text.slice(0,at),text.slice(at)];
+      if(i%step===0||targeted||selected)lines.forEach((name,row)=>{
+        label(name,baseline[0],baseline[1]+row*size*1.17,'center',color,size,selected||targeted?720:550);
+        hit([baseline[0],baseline[1]+row*size*1.17],i,-1,size*1.08);
+      });
+    }else label(text,...baseline,'center',color,size,selected||targeted||observed?710:520);
     if(!city){
       hit(baseline,i,-1,fs*1.04);
-      if(longScores)for(let d=1;d<text.length;d++)
-        hit([baseline[0]-d*size*.52,baseline[1]+d*size*.85],i,-1,size*.75);
     }
   });
   if(city)label('首见人次',w/2,h-.65*fs,'center',cream,fs,620);
@@ -266,7 +280,8 @@ export function drawForecast(ctx:CanvasRenderingContext2D,w:number,h:number,
     if(!alpha[j])continue;
     ctx.globalAlpha=alpha[j];
     const edge=materials[layer.tone].edge;
-    if(city||scores)line(P(0,lanes[j],0),P(1,lanes[j],0),edge+'70',1.2);
+    if(relief)continue;
+    if(city)line(P(0,lanes[j],0),P(1,lanes[j],0),edge+'70',1.2);
     else for(let i=0;i<n;i++){
       if(layer.values[i]==null||i<first)continue;
       const pos=point(i,j,low);
@@ -323,18 +338,30 @@ export function drawForecast(ctx:CanvasRenderingContext2D,w:number,h:number,
     ctx.restore();
   };
 
-  for(const [j,layer] of layers.entries()){
+  const ordered=[...layers.entries()].sort(([a],[b])=>lanes[b]-lanes[a]);
+  const measuredPeak=kind==='replay'&&alpha[0]>.5?layers[0].values.reduce<number>((best,v,i,values)=>
+    v!=null&&i<=(figure.cutoff??active)&&(best<0||v>values[best]!)?i:best,-1):-1;
+  for(const [j,layer] of ordered){
     if(alpha[j]<.01)continue;
     const {values,tone}=layer;
     const mat=materials[tone],color=mat.edge;
     ctx.globalAlpha=alpha[j];
     if(city){
       line(P(0,lanes[j],0),P(1,lanes[j],1),mat.edge+'b3',1.7,[6,5]);
-    }else if(!scores){
+    }else{
       let start=-1;
       for(let i=0;i<=n;i++){
         if(start>=0&&(values[i]==null||columns[i]?.breakBefore)){
-          drawRibbon(j,start,i-1);
+          if(relief){
+            const keys=Array.from({length:i-start},(_,k)=>start+k);
+            paintSection(ctx,{
+              tone,lane:lanes[j],thickness:scores?.155:layers.length>3?.107:.154,
+              fs,discrete:scores,keys,active,hover,columns:keys.map(x),
+              values:keys.map(k=>values[k]!),low,high,
+              project:(u,y,v)=>P(u,y,unit(v)),
+              pick:(column,anchor,sample,r)=>hit(anchor,column,j,r,sample),
+            });
+          }else drawRibbon(j,start,i-1);
           start=-1;
         }
         if(start<0&&values[i]!=null&&i>=first)start=i;
@@ -358,10 +385,11 @@ export function drawForecast(ctx:CanvasRenderingContext2D,w:number,h:number,
       const p=point(i,j,v),base=point(i,j,low);
       const lastKnown=i===figure.cutoff&&j===0;
       const selected=i===active&&(j===focusLayer||j===0&&figure.revealed);
-      const highlight=i===hover||selected||lastKnown||i===active&&scores;
+      const peak=!small&&j===0&&i===measuredPeak&&(figure.cutoff??active)-i>=2;
+      const highlight=i===hover||selected||lastKnown||i===active&&scores||peak;
       const single=!city&&!scores&&(values[i-1]==null||columns[i].breakBefore)&&
         (values[i+1]==null||columns[i+1]?.breakBefore);
-      if(scores||highlight||single){
+      if((!relief&&highlight)||single||relief&&i===hover){
         const stem=gradient(p,base,color+(highlight?'e8':'b8'),color+(highlight?'80':'32'));
         line(p,base,stem,highlight?1.7:1.25,highlight?[4,4]:undefined);
         dot(base,fs*(highlight?.18:.115),ink,color+(highlight?'db':'90'),1.1);
@@ -369,14 +397,18 @@ export function drawForecast(ctx:CanvasRenderingContext2D,w:number,h:number,
       }
       if(highlight){
         const date=columns[i].label.replace('-','.')+' ';
-        const caption=selected&&!city?(scores?'':kind==='replay'?date+(j===0?'首见  ':'预测  '):'')+display(v,figure.unit):
-          lastKnown&&!figure.revealed?date+'实绩  '+display(v,figure.unit):undefined;
-        features.push({i,j,v,p,color:selected&&scores?gold:color,caption});
+        const caption=scores&&i===active?(j===0?'复读  ':'首见  ')+display(v,figure.unit):
+          selected&&!city?(kind==='replay'?date+(j===0?'首见  ':'预测  '):'')+display(v,figure.unit):
+          lastKnown&&!figure.revealed?date+'实绩  '+display(v,figure.unit):
+          peak?date+'实绩  '+display(v,figure.unit):undefined;
+        features.push({i,j,v,p,color:i===active&&scores?gold:color,caption});
       }else if(city){
         dot(p,fs*.24,mat.top+'ac',color+'db',.88);
-      }else if(scores){
-        dot(p,fs*.37,mat.shade,color,1.9);
-        dot(p,fs*.195,mat.edge);
+      }else if(relief){
+        if(!scores){
+          dot(p,fs*.214,ink,color,1.6);
+          dot(p,fs*.082,cream);
+        }
       }else if(!monthly||w/n>18){
         const radius=fs*(monthly?.16:.29);
         dot(p,radius*1.32,ink+'ce');
@@ -400,11 +432,12 @@ export function drawForecast(ctx:CanvasRenderingContext2D,w:number,h:number,
       for(const dx of [1.45,3,5]){
         const left=p[0]+side*dx*fs-(side<0?tw:0);
         if(left<3||left+tw>w-3)continue;
-        for(const lift of (scores?[2,3.6,5.4,-2.2]:[2.7,4.1,5.55,1.65,-2.45,-4.15])){
+        for(const lift of (scores?[3.4,5.55,7.7,9.6,-2.2]:[3.4,4.7,6.1,2.4,-2.45,-4.15])){
           const cy=p[1]-lift*fs;
           if(cy<fs||cy>h-fs)continue;
-          let distance=dx+Math.abs(lift)*.84+(lift<0?2:0)+(lift===1.65?3:0);
+          let distance=dx+Math.abs(lift)*.84+(lift<0?3:0)+(lift===2.4?2:0);
           for(const spot of hits){
+            if(relief&&spot.sample)continue;
             const x=spot.sample?.[0]??spot.x,y=spot.sample?.[1]??spot.y;
             if(x<left-fs*.55||x>left+tw+fs*.55||Math.abs(y-cy)>fs*1.24)continue;
             distance+=spot.sample?1.4:spot.column===active?52:12;
@@ -426,7 +459,11 @@ export function drawForecast(ctx:CanvasRenderingContext2D,w:number,h:number,
   for(const {i,j,p,color,caption} of features){
     ctx.globalAlpha=alpha[j];
     if(caption&&alpha[j]>.7)callout(p,caption,color);
-    if(caption||city&&i===active&&j===focusLayer)beacon(p,fs*.425,color);
+    if(relief&&caption){
+      const r=fs*.45;
+      dot(p,r*1.18,ink+'d9',color,1.35);
+      path([[p[0],p[1]-r*.72],[p[0]+r*.72,p[1]],[p[0],p[1]+r*.72],[p[0]-r*.72,p[1]]],cream,1,undefined,color);
+    }else if(caption||city&&i===active&&j===focusLayer)beacon(p,fs*.425,color);
     else dot(p,fs*.385,ink,color,2.4);
     if(alpha[j]>.5)hit(p,i,j);
   }
